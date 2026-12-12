@@ -1,6 +1,6 @@
 import './PlantModal.css';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
     getLocalDescription,
     fetchAnyOxytropisDescription,
@@ -20,6 +20,14 @@ export default function PlantModal({ plant, onClose }) {
     const [activePhotoIndex, setActivePhotoIndex] = useState(0);
     const [isPhotoZoomed, setIsPhotoZoomed] = useState(false);
 
+    const [zoomScale, setZoomScale] = useState(1);
+    const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
+    const [isDragging, setIsDragging] = useState(false);
+    const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+    const [hasDragged, setHasDragged] = useState(false);
+
+    const lightboxRef = useRef(null);
+
     const [loadingDetails, setLoadingDetails] = useState(false);
     const [author, setAuthor] = useState('');
     const [description, setDescription] = useState('');
@@ -27,6 +35,19 @@ export default function PlantModal({ plant, onClose }) {
     const [wikiUrl, setWikiUrl] = useState('');
     const [eco, setEco] = useState('');
     const [spreadGeneral, setSpreadGeneral] = useState('');
+    const [resolvedBookUrl, setResolvedBookUrl] = useState('');
+
+    const resetZoomState = () => {
+        setZoomScale(1);
+        setPanOffset({ x: 0, y: 0 });
+        setIsDragging(false);
+        setHasDragged(false);
+    };
+
+    const closeLightbox = () => {
+        setIsPhotoZoomed(false);
+        resetZoomState();
+    };
 
     useEffect(() => {
         if (!plant) return;
@@ -36,7 +57,7 @@ export default function PlantModal({ plant, onClose }) {
 
         setLoadingDetails(true);
         setActivePhotoIndex(0);
-        setIsPhotoZoomed(false);
+        closeLightbox();
 
         const localEntry = getLocalDescription(plant.name);
         const initialRuSummary = stripHtml(plant.wikipedia_summary);
@@ -81,8 +102,12 @@ export default function PlantModal({ plant, onClose }) {
             : [];
 
         const findLocalImage = async () => {
-            for (const ext of LOCAL_EXTENSIONS) {
-                const candidateUrl = `${baseUrl}images/${cleanName}.${ext}`;
+            const candidates = [
+                ...(localEntry?.image ? [localEntry.image] : []),
+                ...LOCAL_EXTENSIONS.map((ext) => `${baseUrl}images/${cleanName}.${ext}`),
+            ];
+
+            for (const candidateUrl of candidates) {
                 const exists = await new Promise((resolve) => {
                     const img = new Image();
                     img.onload = () => resolve(true);
@@ -136,12 +161,49 @@ export default function PlantModal({ plant, onClose }) {
         };
     }, [plant]);
 
+    const isArcticFlora = /арктическая флора ссср/i.test(sourceLabel);
+    const bookSource = isArcticFlora ? null : resolveBookSource(sourceLabel);
+
+    useEffect(() => {
+        let ignore = false;
+
+        if (!bookSource?.url) {
+            setResolvedBookUrl('');
+            return;
+        }
+
+        const isLocalBook = bookSource.url.includes('assets/books/');
+
+        if (!isLocalBook) {
+            setResolvedBookUrl(bookSource.url);
+            return;
+        }
+
+        fetch(bookSource.url, { method: 'HEAD' })
+            .then((res) => {
+                if (ignore) return;
+                const contentType = res.headers.get('content-type') || '';
+                if (res.ok && !contentType.includes('text/html')) {
+                    setResolvedBookUrl(bookSource.url);
+                } else {
+                    setResolvedBookUrl('');
+                }
+            })
+            .catch(() => {
+                if (!ignore) setResolvedBookUrl('');
+            });
+
+        return () => {
+            ignore = true;
+        };
+    }, [bookSource]);
+
     useEffect(() => {
         if (!plant) return;
         const handleKeyDown = (e) => {
             if (e.key === 'Escape') {
                 if (isPhotoZoomed) {
-                    setIsPhotoZoomed(false);
+                    closeLightbox();
                 } else {
                     onClose();
                 }
@@ -151,11 +213,65 @@ export default function PlantModal({ plant, onClose }) {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [plant, isPhotoZoomed, onClose]);
 
+    const handleZoomChange = (delta) => {
+        setZoomScale((prev) => {
+            const next = Math.min(Math.max(prev + delta, 1), 4);
+            if (next === 1) setPanOffset({ x: 0, y: 0 });
+            return next;
+        });
+    };
+
+    useEffect(() => {
+        const el = lightboxRef.current;
+        if (!el || !isPhotoZoomed) return;
+
+        const onWheel = (e) => {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.35 : -0.35;
+            handleZoomChange(delta);
+        };
+
+        el.addEventListener('wheel', onWheel, { passive: false });
+        return () => el.removeEventListener('wheel', onWheel);
+    }, [isPhotoZoomed]);
+
+    const handleMouseDown = (e) => {
+        if (zoomScale <= 1) return;
+        e.preventDefault();
+        setIsDragging(true);
+        setHasDragged(false);
+        setDragStart({ x: e.clientX - panOffset.x, y: e.clientY - panOffset.y });
+    };
+
+    const handleMouseMove = (e) => {
+        if (!isDragging || zoomScale <= 1) return;
+        setHasDragged(true);
+        setPanOffset({
+            x: e.clientX - dragStart.x,
+            y: e.clientY - dragStart.y,
+        });
+    };
+
+    const handleMouseUp = () => {
+        setIsDragging(false);
+    };
+
+    const handleLightboxImageClick = (e) => {
+        e.stopPropagation();
+        if (hasDragged) {
+            setHasDragged(false);
+            return;
+        }
+        if (zoomScale === 1) {
+            setZoomScale(2.2);
+        } else {
+            resetZoomState();
+        }
+    };
+
     if (!plant) return null;
 
     const currentPhoto = galleryPhotos[activePhotoIndex];
-    const isArcticFlora = /арктическая флора ссср/i.test(sourceLabel);
-    const bookSource = isArcticFlora ? null : resolveBookSource(sourceLabel);
 
     return (
         <>
@@ -173,8 +289,11 @@ export default function PlantModal({ plant, onClose }) {
                         <div className="gallery-wrapper">
                             <div
                                 className="modal-image-container"
-                                onClick={() => setIsPhotoZoomed(true)}
-                                title="Нажмите, чтобы увеличить фото"
+                                onClick={() => {
+                                    resetZoomState();
+                                    setIsPhotoZoomed(true);
+                                }}
+                                title="Нажмите, чтобы открыть и увеличить фото"
                             >
                                 <img
                                     className="modal-image"
@@ -195,7 +314,7 @@ export default function PlantModal({ plant, onClose }) {
                                             }`}
                                             onClick={() => {
                                                 setActivePhotoIndex(index);
-                                                setIsPhotoZoomed(false);
+                                                closeLightbox();
                                             }}
                                         >
                                             <img src={photo.thumb} alt={`Фото ${index + 1}`} />
@@ -229,13 +348,13 @@ export default function PlantModal({ plant, onClose }) {
                         )}
 
                         {sourceLabel && (
-                            bookSource?.url ? (
+                            resolvedBookUrl ? (
                                 <a
-                                    href={bookSource.url}
+                                    href={resolvedBookUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="local-notice local-notice-link"
-                                    title={bookSource.citation}
+                                    title={bookSource?.citation || ''}
                                 >
                                     📚 Источник: {sourceLabel}
                                 </a>
@@ -287,28 +406,75 @@ export default function PlantModal({ plant, onClose }) {
 
             {currentPhoto && isPhotoZoomed && (
                 <div
+                    ref={lightboxRef}
                     className="lightbox-overlay"
-                    onClick={() => setIsPhotoZoomed(false)}
+                    onClick={closeLightbox}
+                    onMouseMove={handleMouseMove}
+                    onMouseUp={handleMouseUp}
+                    onMouseLeave={handleMouseUp}
                 >
+                    <div
+                        className="lightbox-controls"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <button
+                            type="button"
+                            className="lightbox-ctrl-btn"
+                            onClick={() => handleZoomChange(-0.4)}
+                            disabled={zoomScale <= 1}
+                            title="Уменьшить"
+                        >
+                            −
+                        </button>
+                        <span className="lightbox-zoom-level">
+                            {Math.round(zoomScale * 100)}%
+                        </span>
+                        <button
+                            type="button"
+                            className="lightbox-ctrl-btn"
+                            onClick={() => handleZoomChange(0.4)}
+                            disabled={zoomScale >= 4}
+                            title="Увеличить"
+                        >
+                            +
+                        </button>
+                        {zoomScale > 1 && (
+                            <button
+                                type="button"
+                                className="lightbox-ctrl-btn"
+                                onClick={resetZoomState}
+                                title="Сбросить масштаб"
+                            >
+                                1:1
+                            </button>
+                        )}
+                    </div>
+
                     <button
                         className="lightbox-close"
-                        onClick={() => setIsPhotoZoomed(false)}
+                        onClick={closeLightbox}
                         aria-label="Свернуть фото"
                     >
                         ✕
                     </button>
+
                     <img
-                        className="lightbox-image"
+                        className={`lightbox-image ${zoomScale > 1 ? 'zoomed' : ''} ${
+                            isDragging ? 'dragging' : ''
+                        }`}
                         src={currentPhoto.large}
                         alt={plant.name}
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            setIsPhotoZoomed(false);
+                        draggable={false}
+                        style={{
+                            transform: `translate(${panOffset.x}px, ${panOffset.y}px) scale(${zoomScale})`,
                         }}
+                        onMouseDown={handleMouseDown}
+                        onClick={handleLightboxImageClick}
                     />
+
                     <span className="lightbox-caption">
                         {plant.name}
-                        {author ? ` ${author}` : ''} — нажмите на фото или фон, чтобы уменьшить
+                        {author ? ` ${author}` : ''} — клик или колёсико мыши для масштаба
                     </span>
                 </div>
             )}
