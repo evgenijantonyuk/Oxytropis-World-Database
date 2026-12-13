@@ -7,6 +7,10 @@ import {
     resolveBookSource,
 } from '../../data/oxytropisDescriptions.js';
 import { fetchTaxonPhotos } from '../../api/inaturalistApi';
+import {
+    fetchPlantariumTaxonData,
+    buildPlantariumRefUrl,
+} from '../../api/plantariumApi.js';
 
 const LOCAL_EXTENSIONS = ['webp', 'jpg', 'jpeg', 'png'];
 
@@ -30,11 +34,14 @@ export default function PlantModal({ plant, onClose }) {
 
     const [loadingDetails, setLoadingDetails] = useState(false);
     const [author, setAuthor] = useState('');
+    const [russianNames, setRussianNames] = useState([]);
     const [description, setDescription] = useState('');
     const [sourceLabel, setSourceLabel] = useState('');
     const [wikiUrl, setWikiUrl] = useState('');
+    const [plantariumUrl, setPlantariumUrl] = useState('');
     const [eco, setEco] = useState('');
     const [spreadGeneral, setSpreadGeneral] = useState('');
+    const [redBooks, setRedBooks] = useState([]);
     const [resolvedBookUrl, setResolvedBookUrl] = useState('');
 
     const resetZoomState = () => {
@@ -57,6 +64,9 @@ export default function PlantModal({ plant, onClose }) {
 
         setLoadingDetails(true);
         setActivePhotoIndex(0);
+        setRussianNames([]);
+        setRedBooks([]);
+        setPlantariumUrl(buildPlantariumRefUrl(plant.name));
         closeLightbox();
 
         const localEntry = getLocalDescription(plant.name);
@@ -123,10 +133,11 @@ export default function PlantModal({ plant, onClose }) {
 
         async function loadDetails() {
             try {
-                const [localUrl, photos, descData] = await Promise.all([
+                const [localUrl, photos, descData, plantariumData] = await Promise.all([
                     findLocalImage(),
                     fetchTaxonPhotos(plant.id, controller.signal),
                     fetchAnyOxytropisDescription(plant, controller.signal),
+                    fetchPlantariumTaxonData(plant.name, controller.signal),
                 ]);
 
                 if (ignore) return;
@@ -135,16 +146,55 @@ export default function PlantModal({ plant, onClose }) {
                 const localPhotoList = localUrl
                     ? [{ id: 'local-photo', large: localUrl, thumb: localUrl }]
                     : [];
+                const plantariumPhotos = plantariumData?.photos || [];
 
-                setGalleryPhotos([...localPhotoList, ...apiPhotos]);
+                setGalleryPhotos([
+                    ...localPhotoList,
+                    ...plantariumPhotos,
+                    ...apiPhotos,
+                ]);
+
+                let currentDesc = localEntry?.text || initialRuSummary || '';
+                let currentSource = localEntry?.source || (initialRuSummary ? 'Википедия (на русском языке)' : '');
+                let currentSpread = localEntry?.spreadGeneral || '';
 
                 if (descData) {
                     if (descData.author) setAuthor(descData.author);
-                    if (descData.text) setDescription(descData.text);
-                    if (descData.source) setSourceLabel(descData.source);
-                    setEco(descData.eco || '');
-                    setSpreadGeneral(descData.spreadGeneral || '');
+                    if (descData.text) {
+                        currentDesc = descData.text;
+                        setDescription(descData.text);
+                    }
+                    if (descData.source) {
+                        currentSource = descData.source;
+                        setSourceLabel(descData.source);
+                    }
+                    if (descData.eco) setEco(descData.eco);
+                    if (descData.spreadGeneral) {
+                        currentSpread = descData.spreadGeneral;
+                        setSpreadGeneral(descData.spreadGeneral);
+                    }
                     if (descData.url) setWikiUrl(descData.url);
+                }
+
+                if (plantariumData) {
+                    if (plantariumData.taxonUrl) {
+                        setPlantariumUrl(plantariumData.taxonUrl);
+                    }
+                    if (plantariumData.russianNames?.length) {
+                        setRussianNames(plantariumData.russianNames);
+                    }
+                    if (plantariumData.redBooks?.length) {
+                        setRedBooks(plantariumData.redBooks);
+                    }
+                    if (!currentDesc && plantariumData.traitsSummary) {
+                        setDescription(plantariumData.traitsSummary);
+                        if (!currentSource) {
+                            setSourceLabel(`Плантариум: ${plant.name}`);
+                        }
+                    }
+                    if (!currentSpread && plantariumData.spreadFromLocations) {
+                        setSpreadGeneral(plantariumData.spreadFromLocations);
+                    }
                 }
             } catch {
                 // При отмене или сетевой ошибке оставляем базовые данные
@@ -223,7 +273,7 @@ export default function PlantModal({ plant, onClose }) {
 
     useEffect(() => {
         const el = lightboxRef.current;
-        if (!el || !isPhotoZoomed) return;
+        if (!isPhotoZoomed || !el) return;
 
         const onWheel = (e) => {
             e.preventDefault();
@@ -299,6 +349,11 @@ export default function PlantModal({ plant, onClose }) {
                                     className="modal-image"
                                     src={currentPhoto.large}
                                     alt={plant.name}
+                                    onError={(e) => {
+                                        if (currentPhoto.thumb && e.currentTarget.src !== currentPhoto.thumb) {
+                                            e.currentTarget.src = currentPhoto.thumb;
+                                        }
+                                    }}
                                 />
                                 <span className="zoom-hint">🔍 Увеличить</span>
                             </div>
@@ -312,12 +367,13 @@ export default function PlantModal({ plant, onClose }) {
                                             className={`thumb-btn ${
                                                 index === activePhotoIndex ? 'active' : ''
                                             }`}
+                                            title={photo.caption || `Фото ${index + 1}`}
                                             onClick={() => {
                                                 setActivePhotoIndex(index);
                                                 closeLightbox();
                                             }}
                                         >
-                                            <img src={photo.thumb} alt={`Фото ${index + 1}`} />
+                                            <img src={photo.thumb} alt={photo.caption || `Фото ${index + 1}`} />
                                         </button>
                                     ))}
                                 </div>
@@ -340,6 +396,12 @@ export default function PlantModal({ plant, onClose }) {
                                 </span>
                             )}
                         </h2>
+
+                        {russianNames.length > 0 && (
+                            <p className="modal-ru-names" style={{ margin: '4px 0 10px', color: '#475569', fontSize: '0.95rem' }}>
+                                {russianNames.join(' · ')}
+                            </p>
+                        )}
 
                         {plant.extinct && (
                             <div className="modal-meta">
@@ -376,6 +438,13 @@ export default function PlantModal({ plant, onClose }) {
                             </p>
                         )}
 
+                        {currentPhoto?.caption && (
+                            <div className="modal-section">
+                                <h4 className="modal-section-title">📷 Сведения о снимке ({currentPhoto.source || 'Плантариум'})</h4>
+                                <p>{currentPhoto.caption}</p>
+                            </div>
+                        )}
+
                         {eco && (
                             <div className="modal-section">
                                 <h4 className="modal-section-title">🌱 Местообитание</h4>
@@ -390,16 +459,34 @@ export default function PlantModal({ plant, onClose }) {
                             </div>
                         )}
 
-                        {wikiUrl && (
+                        {redBooks.length > 0 && (
+                            <div className="modal-section">
+                                <h4 className="modal-section-title">📕 Охранный статус (Красные книги)</h4>
+                                <p>{redBooks.join(', ')}</p>
+                            </div>
+                        )}
+
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginTop: '16px' }}>
                             <a
-                                href={wikiUrl}
+                                href={plantariumUrl || buildPlantariumRefUrl(plant.name)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="wiki-link"
                             >
-                                Перейти в Wikipedia →
+                                Открыть на Плантариуме →
                             </a>
-                        )}
+
+                            {wikiUrl && (
+                                <a
+                                    href={wikiUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="wiki-link"
+                                >
+                                    Перейти в Wikipedia →
+                                </a>
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -470,11 +557,15 @@ export default function PlantModal({ plant, onClose }) {
                         }}
                         onMouseDown={handleMouseDown}
                         onClick={handleLightboxImageClick}
+                        onError={(e) => {
+                            if (currentPhoto.thumb && e.currentTarget.src !== currentPhoto.thumb) {
+                                e.currentTarget.src = currentPhoto.thumb;
+                            }
+                        }}
                     />
 
                     <span className="lightbox-caption">
-                        {plant.name}
-                        {author ? ` ${author}` : ''} — клик или колёсико мыши для масштаба
+                        {currentPhoto.caption || `${plant.name}${author ? ` ${author}` : ''}`}
                     </span>
                 </div>
             )}
