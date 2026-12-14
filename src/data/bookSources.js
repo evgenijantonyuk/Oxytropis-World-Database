@@ -386,6 +386,143 @@ export const BOOK_FILES_MAP = [
         url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:511348-1',
         citation: 'Komarov V. L. Ex herbario Horti Botanici Petropolitani: Novitates Asiae orientalis. Decas tertia et quarta // Repertorium Specierum Novarum Regni Vegetabilis. 1914. Vol. 13. P. 229; Грубов В. И. Определитель сосудистых растений Монголии. — Л.: Наука, 1982. С. 166 / POWO: Oxytropis bungei Kom.',
     },
+    {
+        match: /plantarium.*oxytropis.*michelsonii|powo.*oxytropis.*michelsonii|inaturalist.*oxytropis.*michelsonii|флора ссср.*oxytropis.*michelsonii/i,
+        url: 'https://plantarium.ru',
+        citation: 'Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis michelsonii B.Fedtsch.',
+    },
+    {
+        match: /plantarium.*oxytropis.*sewerzowii|powo.*oxytropis.*sewerzowii|inaturalist.*oxytropis.*sewerzowii|флора ссср.*oxytropis.*sewerzowii/i,
+        url: 'https://plantarium.ru',
+        citation: 'Bunge A. Generis Oxytropis DC. species // Mémoires de l\'Académie Impériale des Sciences de St.-Pétersbourg, Sér. 7. 1874. T. 22, № 1. P. 36; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis sewerzowii Bunge.',
+    },
+    {
+        match: /botany\.cz.*oxytropis.*triflora|powo.*oxytropis.*triflora|inaturalist.*oxytropis.*triflora|observation\.org.*oxytropis.*triflora/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:511950-1',
+        citation: 'Hoppe D. H. Oxytropis triflora // Sturm J. W. Deutschlands Flora in Abbildungen nach der Natur mit Beschreibungen. Abt. 1, Phanerogamen. 1827. Heft 49 (Bd. 12) / POWO: Oxytropis triflora Hoppe.',
+    },
+    {
+        match: /plantarium.*oxytropis.*microsphaera|powo.*oxytropis.*microsphaera|inaturalist.*oxytropis.*microsphaera|флора ссср.*oxytropis.*microsphaera/i,
+        url: 'https://www.plantarium.ru/ref/Oxytropis+microsphaera',
+        citation: 'Bunge A. Generis Oxytropis DC. species // Mémoires de l\'Académie Impériale des Sciences de St.-Pétersbourg, Sér. 7. 1874. T. 22, № 1. P. 64; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis microsphaera Bunge.',
+    },
+    {
+        match: /flora of china.*oxytropis.*yunnanensis|efloras.*oxytropis.*yunnanensis|powo.*oxytropis.*yunnanensis|inaturalist.*oxytropis.*yunnanensis/i,
+        url: 'http://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200012266',
+        citation: 'Franchet A. Plantae Delavayanae. — Paris: Paul Klincksieck, 1890. P. 163; Zhu X. Y., Welsh S. L., Ohashi H. Oxytropis // Flora of China. Vol. 10. — Beijing: Science Press; St. Louis: Missouri Botanical Garden Press, 2010. P. 457, 495.',
+    },
+    {
+        match: /alpine garden society.*oxytropis.*japonica|wfo.*oxytropis.*japonica|powo.*oxytropis.*japonica|inaturalist.*oxytropis.*japonica/i,
+        url: 'https://www.worldfloraonline.org/taxon/wfo-0000192287',
+        citation: 'Maximowicz C. J. Diagnoses plantarum novarum asiaticarum. VI // Bulletin de l\'Académie Impériale des Sciences de Saint-Pétersbourg, Sér. 3. 1886. T. 31. P. 27; World Flora Online / Alpine Garden Society: Oxytropis japonica Maxim.',
+    },
+    {
+        match: /флора ссср.*oxytropis.*carpatica|flora europaea.*oxytropis.*carpatica|botany\.cz.*oxytropis.*carpatica|powo.*oxytropis.*carpatica|inaturalist.*oxytropis.*carpatica/i,
+        url: 'https://botany.cz',
+        citation: 'Uechtritz R. Oxytropis carpatica // Österreichische Botanische Zeitschrift. 1864. Bd. 14, № 7. S. 218–219; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948. С. 16; Leins P., Merxmüller H. Oxytropis // Flora Europaea. Vol. 2. 1968. P. 125.',
+    },
+    {
+        match: /plantarium.*oxytropis.*stenofoliola|флора сибири.*oxytropis.*stenofoliola|красная книга.*хакасии.*oxytropis.*stenofoliola|powo.*oxytropis.*stenofoliola|inaturalist.*oxytropis.*stenofoliola/i,
+        url: 'https://plantarium.ru',
+        citation: 'Положий А. В. Новые виды рода Oxytropis DC. из Средней Сибири // Систематические заметки по материалам Гербария им. П. Н. Крылова при Томском государственном университете. 1965. № 83. С. 9; Положий А. В. Oxytropis // Флора Сибири. Т. 9. — Новосибирск: Наука, 1994 / Плантариум: Oxytropis stenofoliola Polozhij.',
+    },
+    {
+        match: /plantarium.*oxytropis.*fedtschenkoana|флора ссср.*oxytropis.*fedtschenkoana|красная книга.*узбекистана.*oxytropis.*fedtschenkoana|powo.*oxytropis.*fedtschenkoana|inaturalist.*oxytropis.*fedtschenkoana/i,
+        url: 'https://plantarium.ru',
+        citation: 'Васильченко И. Т. Oxytropis fedtschenkoana Vassilcz. // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948. С. 551 / Плантариум: Oxytropis fedtschenkoana Vassilcz.',
+    },
+    {
+        match: /flora of north america.*oxytropis.*kobukensis|natureserve.*oxytropis.*kobukensis|powo.*oxytropis.*kobukensis|inaturalist.*oxytropis.*kobukensis|nps.*oxytropis.*kobukensis/i,
+        url: 'https://powo.science.kew.org/taxon/317454-2',
+        citation: 'Welsh S. L. Legumes of Alaska II: Oxytropis DC. // Iowa State College Journal of Science. 1967. Vol. 41, № 3. P. 277–303; Flora of North America North of Mexico. Vol. 11: Magnoliophyta: Fabaceae, parts 1+2. — New York: Oxford University Press, 2023 / POWO: Oxytropis kobukensis S.L.Welsh.',
+    },
+
+    {
+        match: /plantarium.*oxytropis.*trichocalycina|flora of china.*oxytropis.*trichocalycina|powo.*oxytropis.*trichocalycina|inaturalist.*oxytropis.*trichocalycina|флора ссср.*oxytropis.*trichocalycina/i,
+        url: 'https://www.plantarium.ru/ref/Oxytropis+trichocalycina',
+        citation: 'Boissier E. Flora Orientalis. Vol. 2. — Genevae et Basileae: H. Georg, 1872. P. 502; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948; Zhu X. Y., Welsh S. L., Ohashi H. Oxytropis // Flora of China. Vol. 10. 2010. P. 499 / Плантариум: Oxytropis trichocalycina Bunge ex Boiss.',
+    },
+    {
+        match: /определитель растений монголии|определитель сосудистых растений монголии|грубов.*1982/i,
+        url: `${import.meta.env.BASE_URL}assets/books/grubov-1982.pdf`,
+        citation: 'Грубов В. И. Определитель сосудистых растений Монголии (с атласом). — Л.: Наука, 1982. С. 162; Палибин И. В. Новые виды монгольской флоры // Известия Имп. С.-Петерб. бот. сада. 1906. Т. 6, вып. 1. С. 24–25.',
+    },
+    {
+        match: /флора западной сибири.*oxytropis.*malacophylla|крылов.*oxytropis.*malacophylla|plantarium.*oxytropis.*malacophylla|powo.*oxytropis.*malacophylla|inaturalist.*oxytropis.*malacophylla/i,
+        url: 'https://rusneb.ru',
+        citation: 'Bunge A. Generis Oxytropis DC. species // Mémoires de l\'Académie Impériale des Sciences de St.-Pétersbourg, Sér. 7. 1874. T. 22, № 1. P. 101; Крылов П. Н. Род Oxytropis // Флора Западной Сибири. Вып. 7. — Томск, 1933. С. 1713–1766.',
+    },
+    {
+        match: /plantarium.*oxytropis.*ivdelensis|powo.*oxytropis.*ivdelensis|inaturalist.*oxytropis.*ivdelensis|бот.*журн.*oxytropis.*ivdelensis/i,
+        url: 'https://www.plantarium.ru/page/view/item/46858.html',
+        citation: 'Князев М. С. Заметки по систематике и хорологии видов рода Oxytropis (Fabaceae) на Урале. I. Виды, близкие к Oxytropis uralensis // Ботанический журнал. 1999. Т. 84, № 9. С. 119–121; Конспект рода Oxytropis (Fabaceae) Восточной Европы и Урала // Новости систематики высших растений. 2023. Т. 54 / Плантариум: Oxytropis ivdelensis Knjaz.',
+    },
+    {
+        match: /plantarium.*oxytropis.*macrocarpa|powo.*oxytropis.*macrocarpa|inaturalist.*oxytropis.*macrocarpa|флора ссср.*oxytropis.*macrocarpa/i,
+        url: 'https://www.plantarium.ru/ref/Oxytropis+macrocarpa',
+        citation: 'Karelin G. S., Kirilow I. P. Enumeratio plantarum in desertis Songoriae orientalis et in jugo alatavico anno 1841 collectarum // Bulletin de la Société Impériale des Naturalistes de Moscou. 1842. T. 15, № 2. P. 326; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis macrocarpa Kar. & Kir.',
+    },
+    {
+        match: /plantarium.*oxytropis.*capusii|powo.*oxytropis.*capusii|inaturalist.*oxytropis.*capusii|флора ссср.*oxytropis.*capusii/i,
+        url: 'https://www.plantarium.ru/page/image/id/709418.html',
+        citation: 'Franchet A. Plantes du Turkestan: Mission Capus // Annales des Sciences Naturelles; Botanique, Sér. 6. 1883. T. 15. P. 259; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis capusii Franch.',
+    },
+    {
+        match: /plantarium.*oxytropis.*submutica|wfo.*oxytropis.*submutica|powo.*oxytropis.*submutica|inaturalist.*oxytropis.*submutica|флора ссср.*oxytropis.*submutica/i,
+        url: 'https://www.plantarium.ru/page/image/id/96681.html',
+        citation: 'Bunge A. Generis Oxytropis DC. species // Mémoires de l\'Académie Impériale des Sciences de St.-Pétersbourg, Sér. 7. 1874. T. 22, № 1. P. 50; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis submutica Bunge.',
+    },
+    {
+        match: /флора западной сибири.*oxytropis.*confusa|крылов.*oxytropis.*confusa|plantarium.*oxytropis.*confusa|powo.*oxytropis.*confusa|inaturalist.*oxytropis.*confusa/i,
+        url: 'https://rusneb.ru/catalog/000199_000009_005410650/',
+        citation: 'Bunge A. Generis Oxytropis DC. species // Mémoires de l\'Académie Impériale des Sciences de St.-Pétersbourg, Sér. 7. 1874. T. 22, № 1. P. 80; Крылов П. Н. Род Oxytropis // Флора Западной Сибири. Вып. 7. — Томск, 1933. С. 1713–1766.',
+    },
+    {
+        match: /byrranga.*oxytropis.*tichomirovii|флора таймыра.*oxytropis.*tichomirovii|флора сибири.*oxytropis.*tichomirovii|powo.*oxytropis.*tichomirovii|inaturalist.*oxytropis.*tichomirovii/i,
+        url: 'http://byrranga.ru/fabaceae/oxytropis_tichomirovii/index.htm',
+        citation: 'Юрцев Б. А. Oxytropis tichomirovii Jurtz. // Арктическая флора СССР. Вып. IX, ч. 2. — Л.: Наука, 1986. С. 86, 173; Положий А. В. Oxytropis // Флора Сибири. Т. 9. — Новосибирск: Наука, 1994 / Флора Таймыра: Oxytropis tichomirovii Jurtz.',
+    },
+    {
+        match: /определитель растений монголии|определитель сосудистых растений монголии|грубов.*1982/i,
+        url: `${import.meta.env.BASE_URL}assets/books/grubov-1982.pdf`,
+        citation: 'Улзийхутаг Н. Новые виды рода Oxytropis DC. из Монголии // Ботанический журнал. 1979. Т. 64, № 9. С. 1229; Грубов В. И. Определитель сосудистых растений Монголии (с атласом). — Л.: Наука, 1982. С. 166.',
+    },
+    {
+        match: /flora of china.*oxytropis.*densa|efloras.*oxytropis.*densa|powo.*oxytropis.*densa|inaturalist.*oxytropis.*densa/i,
+        url: 'http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=242335112',
+        citation: 'Bunge A. Generis Oxytropis DC. species // Mémoires de l\'Académie Impériale des Sciences de St.-Pétersbourg, Sér. 7. 1874. T. 22, № 1. P. 24; Zhu X. Y., Welsh S. L., Ohashi H. Oxytropis // Flora of China. Vol. 10. — Beijing: Science Press; St. Louis: Missouri Botanical Garden Press, 2010. P. 457, 488.',
+    },
+    {
+        match: /определитель растений монголии|определитель сосудистых растений монголии|грубов.*1982/i,
+        url: `${import.meta.env.BASE_URL}assets/books/grubov-1982.pdf`,
+        citation: 'Федченко Б. А., Базилевская Н. А. Новые виды рода Oxytropis DC. // Ботанические материалы Гербария Главного ботанического сада РСФСР. 1922. Т. 3. С. 28; Грубов В. И. Определитель сосудистых растений Монголии (с атласом). — Л.: Наука, 1982. С. 162.',
+    },
+    {
+        match: /plantarium.*oxytropis.*chesneyoides|powo.*oxytropis.*chesneyoides|inaturalist.*oxytropis.*chesneyoides|флора ссср.*oxytropis.*chesneyoides/i,
+        url: 'https://www.plantarium.ru/page/image/id/607853.html',
+        citation: 'Гончаров Н. Ф. Новые виды рода Oxytropis DC. // Ботанические материалы Гербария Ботанического института им. В. Л. Комарова АН СССР. 1941. Т. 9, вып. 1. С. 85; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis chesneyoides Gontsch.',
+    },
+    {
+        match: /plantarium.*oxytropis.*wrangelii|powo.*oxytropis.*wrangelii|inaturalist.*oxytropis.*wrangelii|арктическая флора.*oxytropis.*wrangelii/i,
+        url: 'https://www.plantarium.ru/ref/Oxytropis+wrangelii',
+        citation: 'Юрцев Б. А. Новые таксоны рода Oxytropis DC. с острова Врангеля // Бюллетень Московского общества испытателей природы. Отдел биологический. 1978. Т. 83, вып. 1. С. 127; Юрцев Б. А. Арктическая флора СССР. Вып. IX, ч. 2. — Л.: Наука, 1986 / Плантариум: Oxytropis wrangelii Jurtzev.',
+    },
+    {
+        match: /plantarium.*oxytropis.*ugamica|powo.*oxytropis.*ugamica|inaturalist.*oxytropis.*ugamica|флора ссср.*oxytropis.*ugamica/i,
+        url: 'https://www.plantarium.ru/page/image/id/805894.html',
+        citation: 'Гончаров Н. Ф. Новые виды рода Oxytropis DC. // Ботанические материалы Гербария Ботанического института им. В. Л. Комарова АН СССР. 1947. Т. 10. С. 87; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis ugamica Gontsch.',
+    },
+    {
+        match: /plantarium.*oxytropis.*tianschanica|flora of china.*oxytropis.*tianschanica|powo.*oxytropis.*tianschanica|inaturalist.*oxytropis.*tianschanica|флора ссср.*oxytropis.*tianschanica/i,
+        url: 'https://www.plantarium.ru/ref/Oxytropis+tianschanica',
+        citation: 'Bunge A. Species generis Oxytropis DC. // Mémoires de l\'Académie Impériale des Sciences de Saint-Pétersbourg, Sér. 7. 1869. T. 14, № 4. P. 43; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948; Zhu X. Y., Welsh S. L., Ohashi H. Oxytropis // Flora of China. Vol. 10. 2010 / Плантариум: Oxytropis tianschanica Bunge.',
+    },
+    {
+        match: /flora iberica.*oxytropis.*jabalambrensis|miteco.*oxytropis.*jabalambrensis|powo.*oxytropis.*jabalambrensis|inaturalist.*oxytropis.*jabalambrensis/i,
+        url: 'https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/Oxytropis_jabalambrensis_tcm30-200470.pdf',
+        citation: 'Pau C. Notas botánicas a la flora española. Fasc. 6. — Madrid, 1895. P. 46 (sub Astragalus jabalambrensis); Podlech D. Oxytropis jabalambrensis // Sendtnera. 1998. Vol. 5. P. 255; Flora Iberica. Vol. 7(1). — Madrid: CSIC, 1999.',
+    },
+
 
 ];
 
