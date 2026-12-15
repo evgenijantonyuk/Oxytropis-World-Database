@@ -48,6 +48,7 @@ export default function SearchAutocomplete({
 
     const wrapperRef = useRef(null);
     const inputRef = useRef(null);
+    const suppressOpenRef = useRef(false);
 
     useEffect(() => {
         const mediaQuery = window.matchMedia('(max-width: 620px)');
@@ -61,13 +62,13 @@ export default function SearchAutocomplete({
         const handleClickOutside = (e) => {
             if (wrapperRef.current && !wrapperRef.current.contains(e.target)) {
                 setIsOpen(false);
+                setHighlightedIndex(-1);
             }
         };
         document.addEventListener('mousedown', handleClickOutside);
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
-    // Поиск только по локальной базе Oxytropis: видовой эпитет, автор, описание, места обитания, ареал
     useEffect(() => {
         const trimmed = value.trim();
         if (!trimmed) {
@@ -79,23 +80,32 @@ export default function SearchAutocomplete({
 
         const localMatches = searchLocalOxytropis(trimmed);
         setSuggestions(localMatches.slice(0, 15));
-        setIsOpen(localMatches.length > 0);
         setHighlightedIndex(-1);
+
+        if (suppressOpenRef.current) {
+            suppressOpenRef.current = false;
+            setIsOpen(false);
+        } else {
+            setIsOpen(localMatches.length > 0);
+        }
     }, [value]);
 
     const handleInputChange = (e) => {
+        suppressOpenRef.current = false;
         const cleaned = e.target.value.replace(/^oxytropis\s*/i, '');
         onChange(cleaned);
     };
 
     const handleSelect = (plant) => {
         const shortName = plant.name.replace(/^Oxytropis\s+/i, '');
+        suppressOpenRef.current = true;
         setIsOpen(false);
         setHighlightedIndex(-1);
         onSelectSuggestion(shortName);
     };
 
     const handleClearClick = () => {
+        suppressOpenRef.current = false;
         setSuggestions([]);
         setIsOpen(false);
         setHighlightedIndex(-1);
@@ -105,10 +115,13 @@ export default function SearchAutocomplete({
 
     const handleFormSubmit = (e) => {
         e.preventDefault();
+        suppressOpenRef.current = true;
         setIsOpen(false);
-        if (highlightedIndex >= 0 && suggestions[highlightedIndex]) {
+
+        if (isOpen && highlightedIndex >= 0 && suggestions[highlightedIndex]) {
             handleSelect(suggestions[highlightedIndex]);
         } else {
+            setHighlightedIndex(-1);
             onSubmit();
         }
     };
@@ -165,7 +178,11 @@ export default function SearchAutocomplete({
                 </div>
 
                 {isOpen && suggestions.length > 0 && (
-                    <ul className="suggestions-dropdown" role="listbox">
+                    <ul
+                        className="suggestions-dropdown"
+                        role="listbox"
+                        onMouseLeave={() => setHighlightedIndex(-1)}
+                    >
                         {suggestions.map((item, idx) => {
                             const shortLatin = item.name.replace(/^Oxytropis\s+/i, '');
                             const thumb = item.default_photo?.square_url;
@@ -177,7 +194,11 @@ export default function SearchAutocomplete({
                                     role="option"
                                     aria-selected={isHighlighted}
                                     className={`suggestion-item ${isHighlighted ? 'highlighted' : ''}`}
-                                    onMouseEnter={() => setHighlightedIndex(idx)}
+                                    onMouseMove={() => {
+                                        if (highlightedIndex !== idx) {
+                                            setHighlightedIndex(idx);
+                                        }
+                                    }}
                                     onClick={() => handleSelect(item)}
                                 >
                                     <div className="suggestion-left">

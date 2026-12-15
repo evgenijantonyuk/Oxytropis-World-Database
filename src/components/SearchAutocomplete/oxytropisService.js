@@ -4,6 +4,36 @@ import { parseWikipediaUrl, fetchWikipediaDistribution, fetchWikipediaSummary } 
 import { fetchTaxonAuthor } from './gbifApi';
 import { getCachedResponse, setCachedResponse } from '../utils/apiCache';
 
+const GEO_SYNONYM_GROUPS = [
+    ['европ', 'евр.'],
+    ['сибир', 'сиб.', 'сиб,'],
+    ['монгол', 'монг.', 'монг,'],
+    ['кавказ', 'кавк.', 'кавк,'],
+    ['кита', 'кит.', 'кит,'],
+    ['средн', 'ср. аз', 'ср аз'],
+    ['дальневост', 'дальний восток', 'дальн. вост', 'дальн вост'],
+    ['тянь-шан', 'тянь–шан'],
+    ['памиро-ала', 'пам.-ала', 'пам-ала'],
+    ['джунгар', 'дж. алатау', 'джунг.'],
+];
+
+function expandTokenVariants(token) {
+    const variants = new Set([token]);
+    for (const group of GEO_SYNONYM_GROUPS) {
+        if (group.some((item) => token.startsWith(item) || item.startsWith(token))) {
+            group.forEach((item) => variants.add(item));
+        }
+    }
+    return Array.from(variants);
+}
+
+function matchesWithSynonyms(textLower, tokens) {
+    if (!textLower) return false;
+    return tokens.every((token) =>
+        expandTokenVariants(token).some((variant) => textLower.includes(variant))
+    );
+}
+
 export function getLocalDescription(scientificName) {
     const normalized = normalizeTaxonName(scientificName);
     return LOCAL_DESCRIPTIONS[normalized] || null;
@@ -29,29 +59,40 @@ export function getAllLocalOxytropis() {
 function buildFieldSnippet(label, fieldText, tokens) {
     if (!fieldText) return '';
     const lower = fieldText.toLowerCase();
-    const matchedToken = tokens.find((t) => lower.includes(t));
-    if (!matchedToken) return '';
 
-    const idx = lower.indexOf(matchedToken);
+    let matchedVariant = '';
+    for (const token of tokens) {
+        const found = expandTokenVariants(token).find((v) => lower.includes(v));
+        if (found) {
+            matchedVariant = found;
+            break;
+        }
+    }
+
+    if (!matchedVariant) return '';
+
+    const idx = lower.indexOf(matchedVariant);
     const start = Math.max(0, idx - 25);
-    const end = Math.min(fieldText.length, idx + matchedToken.length + 45);
+    const end = Math.min(fieldText.length, idx + matchedVariant.length + 45);
     const prefix = start > 0 ? '…' : '';
     const suffix = end < fieldText.length ? '…' : '';
     return `${label}: ${prefix}${fieldText.slice(start, end).trim()}${suffix}`;
 }
 
 function getMatchSnippet(entry, tokens) {
-    if (entry.author && tokens.some((t) => entry.author.toLowerCase().includes(t))) {
-        return `Автор: ${entry.author}`;
-    }
-    const textSnippet = buildFieldSnippet('Описание', entry.text, tokens);
-    if (textSnippet) return textSnippet;
+    const spreadText = entry.spreadGeneral || entry.spread || entry.distribution || '';
+    const spreadSnippet = buildFieldSnippet('Ареал', spreadText, tokens);
+    if (spreadSnippet) return spreadSnippet;
 
     const ecoSnippet = buildFieldSnippet('Места обитания', entry.eco, tokens);
     if (ecoSnippet) return ecoSnippet;
 
-    const spreadSnippet = buildFieldSnippet('Ареал', entry.spreadGeneral, tokens);
-    if (spreadSnippet) return spreadSnippet;
+    if (entry.author && tokens.some((t) => entry.author.toLowerCase().includes(t))) {
+        return `Автор: ${entry.author}`;
+    }
+
+    const textSnippet = buildFieldSnippet('Описание', entry.text, tokens);
+    if (textSnippet) return textSnippet;
 
     return '';
 }
@@ -70,25 +111,25 @@ export function searchLocalOxytropis(rawQuery) {
         const shortLatin = latinName.replace(/^Oxytropis\s+/i, '');
         const firstSentence = (entry.text || '').split('.')[0].trim();
         const commonName = /^остролодочник\b/i.test(firstSentence) ? firstSentence : '';
+        const spreadText = entry.spreadGeneral || entry.spread || entry.distribution || '';
 
-        // Поиск строго по полям: название Oxytropis, автор, описание (text), места обитания (eco), ареал (spreadGeneral)
         const searchableBlob = [
             latinName,
             entry.author,
             entry.text,
             entry.eco,
-            entry.spreadGeneral,
+            spreadText,
         ]
             .filter(Boolean)
             .join(' ')
             .toLowerCase();
 
-        if (!tokens.every((token) => searchableBlob.includes(token))) continue;
+        if (!matchesWithSynonyms(searchableBlob, tokens)) continue;
 
         let rank = 3;
         if (shortLatin.toLowerCase().startsWith(cleanQ) || commonName.toLowerCase().includes(cleanQ)) {
             rank = 1;
-        } else if ((entry.author || '').toLowerCase().includes(cleanQ)) {
+        } else if (matchesWithSynonyms(spreadText.toLowerCase(), tokens) || (entry.author || '').toLowerCase().includes(cleanQ)) {
             rank = 2;
         }
 
@@ -125,7 +166,7 @@ export async function fetchAnyOxytropisDescription(plant, signal) {
             text: local.text,
             source: local.source,
             eco: local.eco,
-            spreadGeneral: local.spreadGeneral,
+            spreadGeneral: local.spreadGeneral || local.spread || '',
             image: local.image || '',
             imageCaption: local.imageCaption || '',
             default_photo: buildLocalPhoto(local),

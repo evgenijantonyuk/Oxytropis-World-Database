@@ -34,7 +34,6 @@ export default function PlantModal({ plant, onClose }) {
 
     const [loadingDetails, setLoadingDetails] = useState(false);
     const [author, setAuthor] = useState('');
-    const [russianNames, setRussianNames] = useState([]);
     const [description, setDescription] = useState('');
     const [sourceLabel, setSourceLabel] = useState('');
     const [wikiUrl, setWikiUrl] = useState('');
@@ -67,7 +66,6 @@ export default function PlantModal({ plant, onClose }) {
 
         setLoadingDetails(true);
         setActivePhotoIndex(0);
-        setRussianNames([]);
         setRedBooks([]);
         setPlantariumUrl(hidePlantarium ? '' : buildPlantariumRefUrl(plant.name));
         closeLightbox();
@@ -152,11 +150,21 @@ export default function PlantModal({ plant, onClose }) {
                     : [];
                 const plantariumPhotos = plantariumData?.photos || [];
 
-                setGalleryPhotos([
+                const rawGallery = [
                     ...localPhotoList,
                     ...plantariumPhotos,
                     ...apiPhotos,
-                ]);
+                ];
+
+                const seenUrls = new Set();
+                const uniqueGallery = rawGallery.filter((photo) => {
+                    const key = (photo.large || photo.thumb || '').split('?')[0];
+                    if (!key || seenUrls.has(key)) return false;
+                    seenUrls.add(key);
+                    return true;
+                });
+
+                setGalleryPhotos(uniqueGallery);
 
                 let currentDesc = localEntry?.text || initialRuSummary || '';
                 let currentSource = localEntry?.source || (initialRuSummary ? 'Википедия (на русском языке)' : '');
@@ -183,9 +191,6 @@ export default function PlantModal({ plant, onClose }) {
                 if (plantariumData && !hidePlantarium) {
                     if (plantariumData.taxonUrl) {
                         setPlantariumUrl(plantariumData.taxonUrl);
-                    }
-                    if (plantariumData.russianNames?.length) {
-                        setRussianNames(plantariumData.russianNames);
                     }
                     if (plantariumData.redBooks?.length) {
                         setRedBooks(plantariumData.redBooks);
@@ -400,12 +405,6 @@ export default function PlantModal({ plant, onClose }) {
                                 </span>
                             )}
                         </h2>
-
-                        {russianNames.length > 0 && (
-                            <p className="modal-ru-names" style={{ margin: '4px 0 10px', color: '#475569', fontSize: '0.95rem' }}>
-                                {russianNames.join(' · ')}
-                            </p>
-                        )}
 
                         {plant.extinct && (
                             <div className="modal-meta">

@@ -1,5 +1,5 @@
 const PLANTARIUM_BASE = 'https://www.plantarium.ru';
-const CACHE_PREFIX = 'plantarium_taxon_v1_';
+const CACHE_PREFIX = 'plantarium_taxon_v2_';
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 /**
@@ -94,6 +94,8 @@ export async function fetchPlantariumTaxonData(latinName, signal) {
         if (!rawSrc) return;
 
         const thumbUrl = new URL(rawSrc, PLANTARIUM_BASE).href;
+        if (/(logo|icon|banner|no_photo|placeholder)/i.test(thumbUrl)) return;
+
         const largeUrl = thumbUrl
             .replace('/thumbs/', '/large/')
             .replace('/small/', '/large/');
@@ -119,19 +121,27 @@ export async function fetchPlantariumTaxonData(latinName, signal) {
         }
     });
 
-    // 3. Русскоязычные названия
+    // Пропускаем первые 2 технических изображения страницы
+    const filteredPhotos = photos.slice(2, 14);
+
+    // 3. Русскоязычные названия (строго кириллические, без навигации страницы)
     const russianNames = [];
+    const navNoiseRe = /(русскоязычные|научные|синонимы|описание таксона|галерея субтаксонов|перечень субтаксонов|показать раздел|систематика|авторы таксона|красные книги)/i;
+
     doc.querySelectorAll('h2, h3, div, p, strong').forEach((el) => {
         if (/русскоязычные названия/i.test(el.textContent || '')) {
             const container = el.parentElement;
             if (container) {
                 container.querySelectorAll('li, p, div, span').forEach((node) => {
-                    const text = (node.textContent || '').trim();
+                    if (node.children.length > 0) return;
+                    const text = (node.textContent || '').replace(/\s+/g, ' ').trim();
                     if (
                         text &&
                         text.length > 3 &&
                         text.length < 70 &&
-                        !/русскоязычные|научные|синонимы/i.test(text)
+                        /[а-яё]/i.test(text) &&
+                        !/^[a-z\s.-]+$/i.test(text) &&
+                        !navNoiseRe.test(text)
                     ) {
                         russianNames.push(text);
                     }
@@ -168,7 +178,7 @@ export async function fetchPlantariumTaxonData(latinName, signal) {
 
     const result = {
         taxonUrl,
-        photos: photos.slice(0, 12),
+        photos: filteredPhotos,
         russianNames: [...new Set(russianNames)].slice(0, 4),
         traitsSummary: traits.length > 0 ? `Ключевые признаки (Плантариум): ${traits.join('; ')}.` : '',
         spreadFromLocations,

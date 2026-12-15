@@ -652,7 +652,31 @@ export const BOOK_FILES_MAP = [
         url: 'https://plantarium.ru',
         citation: 'Васильченко И. Т., Федченко Б. А. Род Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. М.; Л.: Изд-во АН СССР, 1948. С. 56 / Плантариум: Oxytropis albovillosa B. Fedtsch..',
     },
-
+    {
+        match: /флора сибири.*oxytropis.*verticillaris|флора ссср.*oxytropis.*verticillaris|plantarium.*oxytropis.*verticillaris|powo.*oxytropis.*verticillaris/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:511712-1',
+        citation: 'Положий А. В. Oxytropis — Остролодочник // Флора Сибири. Т. 9. Новосибирск: Наука, 1994. С. 104; Васильченко И. Т., Федченко Б. А. Род Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. М.; Л.: Изд-во АН СССР, 1948. С. 210 / POWO: Oxytropis myriophylla (syn. O. verticillaris)',
+    },
+    {
+        match: /kew.*oxytropis.*anertii|powo.*oxytropis.*anertii|plants of the world online.*oxytropis.*anertii|flora of china.*oxytropis.*anertii|efloras.*242335070/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:511280-1',
+        citation: 'Nakai T. // Report of the First Scientific Expedition to Manchoukuo. Sect. IV, Pt. 2. 1935. P. 125; Zhu X. Y. et al. Oxytropis DC. // Flora of China. Vol. 10. 2010. P. 481, 484; Plants of the World Online (Kew): Oxytropis anertii Nakai.',
+    },
+    {
+        match: /oxytropis.*multiceps/i,
+        url: 'https://www.inaturalist.org/taxa/166020-Oxytropis-multiceps',
+        citation: 'Torrey J., Gray A. A Flora of North America. Vol. 1. — New York: Wiley & Putnam, 1838. — P. 341; Welsh S. L. Oxytropis multiceps Nutt. // Flora of North America North of Mexico. Vol. 11. — New York; Oxford: Oxford University Press, 2023.',
+    },
+    {
+        match: /флора ссср.*oxytropis.*platonychia|plantarium.*oxytropis.*platonychia/i,
+        url: 'https://www.plantarium.ru/page/samples/taxon/26469.html',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. М.; Л.: Изд-во АН СССР, 1948. С. 81 / Плантариум: Oxytropis platonychia Bunge.',
+    },
+    {
+        match: /арктическая флора ссср.*oxytropis.*uniflora|сосудистые растения советского дальнего востока.*oxytropis.*uniflora|powo.*oxytropis.*uniflora/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:935952-1',
+        citation: 'Юрцев Б. А. Новые таксоны рода Oxytropis DC. с острова Врангеля // Бюллетень МОИП. Отд. биол. 1978. Т. 83, вып. 1. С. 129; Юрцев Б. А. Арктическая флора СССР. Вып. 9, ч. 2. Л.: Наука, 1986. С. 83; Павлова Н. С. Сосудистые растения советского Дальнего Востока. Т. 4. Л.: Наука, 1989. С. 255.',
+    },
 
 ];
 
