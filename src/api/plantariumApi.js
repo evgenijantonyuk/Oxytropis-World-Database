@@ -1,6 +1,8 @@
 const PLANTARIUM_BASE = 'https://www.plantarium.ru';
-const CACHE_PREFIX = 'plantarium_taxon_v2_';
+const CACHE_PREFIX = 'plantarium_taxon_v4_';
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const NEGATIVE_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 часа для неудачных попыток
+const PROXY_TIMEOUT_MS = 5000;
 
 /**
  * Формирует официальную короткую ссылку Плантариума по латинскому названию вида
@@ -12,23 +14,56 @@ export function buildPlantariumRefUrl(latinName) {
 }
 
 /**
- * Загружает HTML страницы таксона через резервные CORS-прокси
+ * Обёртка над fetch с жёстким таймаутом
+ */
+async function fetchWithTimeout(url, signal, timeoutMs = PROXY_TIMEOUT_MS) {
+    const timeoutController = new AbortController();
+    const timer = setTimeout(() => timeoutController.abort(), timeoutMs);
+
+    const onExternalAbort = () => timeoutController.abort();
+    if (signal) {
+        if (signal.aborted) {
+            clearTimeout(timer);
+            throw new DOMException('Aborted', 'AbortError');
+        }
+        signal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+
+    try {
+        return await fetch(url, { signal: timeoutController.signal });
+    } finally {
+        clearTimeout(timer);
+        if (signal) {
+            signal.removeEventListener('abort', onExternalAbort);
+        }
+    }
+}
+
+/**
+ * Загружает HTML страницы таксона через актуальные CORS-прокси.
+ * Примечание: бесплатные публичные прокси периодически недоступны или блокируются,
+ * поэтому используется короткий таймаут и фолбэк в null.
  */
 async function fetchHtmlViaProxies(targetUrl, signal) {
     const proxies = [
+        // 1. AllOrigins /get (возвращает JSON с CORS-заголовками)
         async () => {
-            const res = await fetch(
+            const res = await fetchWithTimeout(
                 `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`,
-                { signal }
+                signal
             );
             if (!res.ok) return null;
             const data = await res.json();
             return typeof data?.contents === 'string' ? data.contents : null;
         },
+        // 2. CorsProxy.io (работает на публичных доменах вроде github.io)
         async () => {
-            const res = await fetch(
-                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
-                { signal }
+            if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
+                return null;
+            }
+            const res = await fetchWithTimeout(
+                `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+                signal
             );
             if (!res.ok) return null;
             return await res.text();
@@ -36,13 +71,14 @@ async function fetchHtmlViaProxies(targetUrl, signal) {
     ];
 
     for (const fetchFn of proxies) {
+        if (signal?.aborted) break;
         try {
             const html = await fetchFn();
             if (html && html.includes('plantarium')) {
                 return html;
             }
         } catch (err) {
-            if (err?.name === 'AbortError') throw err;
+            if (signal?.aborted) throw err;
         }
     }
     return null;
@@ -61,7 +97,8 @@ export async function fetchPlantariumTaxonData(latinName, signal) {
         const cachedRaw = localStorage.getItem(cacheKey);
         if (cachedRaw) {
             const cached = JSON.parse(cachedRaw);
-            if (Date.now() - cached.timestamp < CACHE_TTL_MS) {
+            const ttl = cached.data ? CACHE_TTL_MS : NEGATIVE_CACHE_TTL_MS;
+            if (Date.now() - cached.timestamp < ttl) {
                 return cached.data;
             }
         }
@@ -71,7 +108,20 @@ export async function fetchPlantariumTaxonData(latinName, signal) {
 
     const refUrl = buildPlantariumRefUrl(cleanKey);
     const html = await fetchHtmlViaProxies(refUrl, signal);
-    if (!html) return null;
+
+    if (!html) {
+        if (!signal?.aborted) {
+            try {
+                localStorage.setItem(
+                    cacheKey,
+                    JSON.stringify({ timestamp: Date.now(), data: null })
+                );
+            } catch {
+                // Игнорируем переполнение localStorage
+            }
+        }
+        return null;
+    }
 
     const parser = new DOMParser();
     const doc = parser.parseFromString(html, 'text/html');
@@ -150,7 +200,7 @@ export async function fetchPlantariumTaxonData(latinName, signal) {
         }
     });
 
-    // 4. Ключевые признаки (если нет текстового описания в локальной базе и Wikipedia)
+    // 4. Ключевые признаки
     const traits = [];
     doc.querySelectorAll('table tr').forEach((tr) => {
         const cells = tr.querySelectorAll('td, th');
