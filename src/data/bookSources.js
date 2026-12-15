@@ -522,6 +522,41 @@ export const BOOK_FILES_MAP = [
         url: 'https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/Oxytropis_jabalambrensis_tcm30-200470.pdf',
         citation: 'Pau C. Notas botánicas a la flora española. Fasc. 6. — Madrid, 1895. P. 46 (sub Astragalus jabalambrensis); Podlech D. Oxytropis jabalambrensis // Sendtnera. 1998. Vol. 5. P. 255; Flora Iberica. Vol. 7(1). — Madrid: CSIC, 1999.',
     },
+    {
+        match: /plantarium.*oxytropis.*baissunensis|powo.*oxytropis.*baissunensis|inaturalist.*oxytropis.*baissunensis|turczaninowia.*oxytropis.*baissunensis/i,
+        url: 'https://www.plantarium.ru/lang/en/page/prev/for/705024.html',
+        citation: 'Васильченко И. Т. Новые виды рода Oxytropis DC. из Средней Азии // Ботанические материалы Гербария Ботанического института им. В. Л. Комарова АН СССР. 1960. Т. 20. С. 240 / Плантариум: Oxytropis baissunensis Vassilcz.',
+    },
+    {
+        match: /plantarium.*oxytropis.*interposita|красная книга.*бурятии.*oxytropis.*interposita|флора сибири.*oxytropis.*interposita|powo.*oxytropis.*interposita|inaturalist.*oxytropis.*interposita/i,
+        url: 'https://www.plantarium.ru/page/image/id/466493.html',
+        citation: 'Сипливинский В. Н. Новые виды рода Oxytropis DC. с Баргузинского хребта // Новости систематики высших растений. 1966. Т. 3. С. 166; Красная книга Республики Бурятия. — Улан-Удэ, 2023 / Плантариум: Oxytropis interposita Sipliv.',
+    },
+    {
+        match: /plantarium.*oxytropis.*terekensis|powo.*oxytropis.*terekensis|inaturalist.*oxytropis.*terekensis|флора ссср.*oxytropis.*terekensis/i,
+        url: 'https://www.plantarium.ru/page/image/id/782939.html',
+        citation: 'Федченко Б. А. Oxytropis terekensis B.Fedtsch. // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis terekensis B.Fedtsch.',
+    },
+    {
+        match: /plantarium.*oxytropis.*gorodkovii|флора таймыра.*oxytropis.*gorodkovii|powo.*oxytropis.*gorodkovii|inaturalist.*oxytropis.*gorodkovii|арктическая флора.*oxytropis.*gorodkovii/i,
+        url: 'https://plantarium.ru',
+        citation: 'Юрцев Б. А. Oxytropis gorodkovii Jurtz. // Арктическая флора СССР. Вып. IX, ч. 2. — Л.: Наука, 1986. С. 87, 173; Положий А. В. Oxytropis // Флора Сибири. Т. 9. — Новосибирск: Наука, 1994 / Плантариум: Oxytropis gorodkovii Jurtzev.',
+    },
+    {
+        match: /flora europaea.*oxytropis.*prenja|powo.*oxytropis.*prenja|inaturalist.*oxytropis.*prenja|gbif.*oxytropis.*prenja/i,
+        url: 'https://kew.org',
+        citation: 'Beck von Mannagetta G. Flora von Südbosnien und der angrenzenden Hercegovina // Annalen des K. K. Naturhistorischen Hofmuseums. 1887. Bd. 2. S. 126 (sub Oxytropis halleri var. prenja); Beck von Mannagetta G. Flora Bosne, Hercegovine i Novopazarskog Sandžaka. 1927; Leins P., Merxmüller H. Oxytropis // Flora Europaea. Vol. 2. 1968. P. 125 / POWO: Oxytropis prenja (Beck) Beck.',
+    },
+    {
+        match: /flora europaea.*oxytropis.*carinthiaca|powo.*oxytropis.*carinthiaca|inaturalist.*oxytropis.*carinthiaca|gbif.*oxytropis.*carinthiaca/i,
+        url: 'https://kew.org',
+        citation: 'Fischer-Ooster C. von. Rubi Bernenses / Neue Pflanzenarten // Mittheilungen der Naturforschenden Gesellschaft in Bern. 1854. S. 66; Leins P., Merxmüller H. Oxytropis // Flora Europaea. Vol. 2. 1968. P. 125 / POWO: Oxytropis carinthiaca Fisch.-Oost.',
+    },
+    {
+        match: /plantarium.*oxytropis.*selengensis|флора сибири.*oxytropis.*selengensis|powo.*oxytropis.*selengensis|inaturalist.*oxytropis.*selengensis|флора ссср.*oxytropis.*selengensis/i,
+        url: 'https://plantarium.ru',
+        citation: 'Bunge A. Generis Oxytropis DC. species // Mémoires de l\'Académie Impériale des Sciences de St.-Pétersbourg, Sér. 7. 1874. T. 22, № 1. P. 110; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948; Положий А. В. Oxytropis // Флора Сибири. Т. 9. — Новосибирск: Наука, 1994 / Плантариум: Oxytropis selengensis Bunge.',
+    },
 
 
 ];
