@@ -557,6 +557,101 @@ export const BOOK_FILES_MAP = [
         url: 'https://plantarium.ru',
         citation: 'Bunge A. Generis Oxytropis DC. species // Mémoires de l\'Académie Impériale des Sciences de St.-Pétersbourg, Sér. 7. 1874. T. 22, № 1. P. 110; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948; Положий А. В. Oxytropis // Флора Сибири. Т. 9. — Новосибирск: Наука, 1994 / Плантариум: Oxytropis selengensis Bunge.',
     },
+    {
+        match: /plantarium.*oxytropis.*tschujae|флора западной сибири.*oxytropis.*tschujae|powo.*oxytropis.*tschujae|inaturalist.*oxytropis.*tschujae|флора ссср.*oxytropis.*tschujae/i,
+        url: 'https://plantarium.ru',
+        citation: 'Bunge A. Species generis Oxytropis DC. // Mémoires de l\'Académie Impériale des Sciences de Saint-Pétersbourg, Sér. 7. 1869. T. 14, № 4. P. 88; Крылов П. Н. Флора Западной Сибири. Вып. 7. — Томск, 1933. С. 1713–1766 / Плантариум: Oxytropis tschujae Bunge.',
+    },
+    {
+        match: /определитель растений монголии|определитель сосудистых растений монголии|грубов.*1982/i,
+        url: `${import.meta.env.BASE_URL}assets/books/grubov-1982.pdf`,
+        citation: 'Улзийхутаг Н. Новые виды рода Oxytropis DC. из Монголии // Ботанический журнал. 1979. Т. 64, № 9. С. 1228; Грубов В. И. Определитель сосудистых растений Монголии (с атласом). — Л.: Наука, 1982. С. 164.',
+    },
+    {
+        match: /plantarium.*oxytropis.*argentata|флора западной сибири.*oxytropis.*argentata|powo.*oxytropis.*argentata|inaturalist.*oxytropis.*argentata|флора ссср.*oxytropis.*argentata/i,
+        url: 'https://plantarium.ru',
+        citation: 'Pallas P. S. Species Astragalorum descriptae et iconibus coloratis illustratae. — Lipsiae, 1800. P. 60, tab. 48 (sub Astragalus argentatus); Persoon C. H. Synopsis plantarum. Vol. 2. — Parisiis, 1807. P. 331; Крылов П. Н. Флора Западной Сибири. Вып. 7. — Томск, 1933. С. 1713–1766; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis argentata (Pall.) Pers.',
+    },
+    {
+        match: /plantarium.*oxytropis.*arassanica|powo.*oxytropis.*arassanica|inaturalist.*oxytropis.*arassanica|флора ссср.*oxytropis.*arassanica/i,
+        url: 'https://plantarium.ru',
+        citation: 'Гончаров Н. Ф. Новые виды рода Oxytropis DC. // Ботанические материалы Гербария Ботанического института им. В. Л. Комарова АН СССР. 1947. Т. 10. С. 85; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis arassanica Gontsch.',
+    },
+    {
+        match: /plantarium.*oxytropis.*trajectorum|powo.*oxytropis.*trajectorum|inaturalist.*oxytropis.*trajectorum|флора ссср.*oxytropis.*trajectorum/i,
+        url: 'https://plantarium.ru',
+        citation: 'Федченко Б. А. Oxytropis trajectorum B.Fedtsch. // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis trajectorum B.Fedtsch.',
+    },
+    {
+        match: /plantarium.*oxytropis.*gymnogyne|powo.*oxytropis.*gymnogyne|inaturalist.*oxytropis.*gymnogyne|флора ссср.*oxytropis.*gymnogyne/i,
+        url: 'https://plantarium.ru',
+        citation: 'Bunge A. Generis Oxytropis DC. species // Mémoires de l\'Académie Impériale des Sciences de Saint-Pétersbourg, Sér. 7. 1874. T. 22, № 1. P. 42; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis gymnogyne Bunge.',
+    },
+    {
+        match: /plantarium.*oxytropis.*ferganensis|powo.*oxytropis.*ferganensis|inaturalist.*oxytropis.*ferganensis|флора ссср.*oxytropis.*ferganensis/i,
+        url: 'https://plantarium.ru',
+        citation: 'Васильченко И. Т. Oxytropis ferganensis Vassilcz. // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis ferganensis Vassilcz.',
+    },
+    {
+        match: /plantarium.*oxytropis.*almaatensis|красная книга.*казахстана.*oxytropis.*almaatensis|флора казахстана.*oxytropis.*almaatensis|powo.*oxytropis.*almaatensis|inaturalist.*oxytropis.*almaatensis/i,
+        url: 'https://plantarium.ru',
+        citation: 'Байтенов М. С. Новые виды рода Oxytropis DC. из Казахстана // Ботанические материалы Гербария Института ботаники АН Казахской ССР. 1966. Вып. 4. С. 42; Красная книга Республики Казахстан. Т. 2: Растения / Плантариум: Oxytropis almaatensis Bajtenov.',
+    },
+    {
+        match: /определитель растений средней азии.*oxytropis.*pseudorosea|красная книга.*узбекистана.*oxytropis.*pseudorosea|plantarium.*oxytropis.*pseudorosea/i,
+        url: 'https://www.plantarium.ru/page/view/item/26482.html',
+        citation: 'Филимонова З. Н. Новые виды рода Oxytropis DC. из Средней Азии // Ботанические материалы Гербария Института ботаники АН Узбекской ССР. 1982. Вып. 20. С. 43–44; Определитель растений Средней Азии. Т. 7. Ташкент, 1983 / Плантариум: Oxytropis pseudorosea Filim.',
+    },
+    {
+        match: /flora of japan.*oxytropis.*megalantha|plants of the world online.*oxytropis.*megalantha|powo.*oxytropis.*megalantha/i,
+        url: 'https://kew.org',
+        citation: 'Boissieu H. de. Les Légumineuses du Japon // Bulletin de l’Herbier Boissier. 1898. Vol. 6. P. 680; Flora of Japan / Plants of the World Online (Kew): Oxytropis megalantha H. Boissieu.',
+    },
+    {
+        match: /flora of japan.*oxytropis.*megalantha|plants of the world online.*oxytropis.*megalantha|powo.*oxytropis.*megalantha/i,
+        url: 'https://kew.org',
+        citation: 'Boissieu H. de. Les Légumineuses du Japon // Bulletin de l’Herbier Boissier. 1898. Vol. 6. P. 680; Flora of Japan / Plants of the World Online (Kew): Oxytropis megalantha H. Boissieu.',
+    },
+    {
+        match: /флора ссср.*oxytropis.*ochotensis|флора сибири.*oxytropis.*ochotensis|plantarium.*oxytropis.*ochotensis/i,
+        url: 'https://www.plantarium.ru/page/view/item/26448/taxon/115648.html',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. М.; Л.: Изд-во АН СССР, 1948. С. 53; Положий А. В. Oxytropis — Остролодочник // Флора Сибири. Т. 9. Новосибирск: Наука, 1994. С. 88 / Плантариум: Oxytropis ochotensis Bunge.',
+    },
+    {
+        match: /флора ссср.*oxytropis.*rosea|plantarium.*oxytropis.*rosea/i,
+        url: 'https://www.plantarium.ru/ref/Oxytropis+rosea',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. М.; Л.: Изд-во АН СССР, 1948. С. 33 / Плантариум: Oxytropis rosea Bunge.',
+    },
+    {
+        match: /флора ссср.*oxytropis.*macrodonta|plantarium.*oxytropis.*macrodonta/i,
+        url: 'https://www.plantarium.ru/page/view/item/26400.html',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. М.; Л.: Изд-во АН СССР, 1948. С. 102 / Плантариум: Oxytropis macrodonta Gontsch.',
+    },
+    {
+        match: /флора ссср.*oxytropis.*leucocyanea|plantarium.*oxytropis.*leucocyanea/i,
+        url: 'https://www.plantarium.ru/ref/Oxytropis+leucocyanea',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. М.; Л.: Изд-во АН СССР, 1948. С. 91 / Плантариум: Oxytropis leucocyanea Bunge.',
+    },
+    {
+        match: /flora of china.*oxytropis.*stracheyana|flora of pakistan.*oxytropis.*stracheyana|plants of the world online.*oxytropis.*stracheyana|powo.*oxytropis.*stracheyana/i,
+        url: 'https://kew.org',
+        citation: 'Bunge A. A. Species generis Oxytropis DC. // Mémoires de l’Académie Impériale des Sciences de Saint Pétersbourg, Sér. 7. 1874. T. 22, № 1. P. 62; Flora of China. Vol. 10. 2010. P. 478 / Plants of the World Online (Kew): Oxytropis stracheyana Bunge.',
+    },
+    {
+        match: /флора сибири.*oxytropis.*tompudae|красная книга.*oxytropis.*tompudae|plantarium.*oxytropis.*tompudae/i,
+        url: 'https://www.plantarium.ru/page/samples/taxon/26576.html',
+        citation: 'Положий А. В. Oxytropis — Остролодочник // Флора Сибири. Т. 9. Новосибирск: Наука, 1994. С. 103; Попов М. Г. Флора Средней Сибири. Т. 1. 1957. С. 342 / Плантариум: Oxytropis tompudae Popov.',
+    },
+    {
+        match: /флора ссср.*oxytropis.*gmelinii|plantarium.*oxytropis.*gmelinii/i,
+        url: 'https://www.plantarium.ru/ref/Oxytropis+gmelinii',
+        citation: 'Борисова А. Г., Васильченко И. Т., Федченко Б. А. Род Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. М.; Л.: Изд-во АН СССР, 1948. С. 221 / Плантариум: Oxytropis gmelinii Fisch. ex Boriss.',
+    },
+    {
+        match: /флора ссср.*oxytropis.*albovillosa|plantarium.*oxytropis.*albovillosa/i,
+        url: 'https://plantarium.ru',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. М.; Л.: Изд-во АН СССР, 1948. С. 56 / Плантариум: Oxytropis albovillosa B. Fedtsch..',
+    },
 
 
 ];

@@ -44,6 +44,9 @@ export default function PlantModal({ plant, onClose }) {
     const [redBooks, setRedBooks] = useState([]);
     const [resolvedBookUrl, setResolvedBookUrl] = useState('');
 
+    const localEntry = plant ? getLocalDescription(plant.name) : null;
+    const hidePlantarium = Boolean(localEntry?.hidePlantarium);
+
     const resetZoomState = () => {
         setZoomScale(1);
         setPanOffset({ x: 0, y: 0 });
@@ -66,10 +69,9 @@ export default function PlantModal({ plant, onClose }) {
         setActivePhotoIndex(0);
         setRussianNames([]);
         setRedBooks([]);
-        setPlantariumUrl(buildPlantariumRefUrl(plant.name));
+        setPlantariumUrl(hidePlantarium ? '' : buildPlantariumRefUrl(plant.name));
         closeLightbox();
 
-        const localEntry = getLocalDescription(plant.name);
         const initialRuSummary = stripHtml(plant.wikipedia_summary);
 
         if (localEntry) {
@@ -137,7 +139,9 @@ export default function PlantModal({ plant, onClose }) {
                     findLocalImage(),
                     fetchTaxonPhotos(plant.id, controller.signal),
                     fetchAnyOxytropisDescription(plant, controller.signal),
-                    fetchPlantariumTaxonData(plant.name, controller.signal),
+                    hidePlantarium
+                        ? Promise.resolve(null)
+                        : fetchPlantariumTaxonData(plant.name, controller.signal),
                 ]);
 
                 if (ignore) return;
@@ -176,7 +180,7 @@ export default function PlantModal({ plant, onClose }) {
                     if (descData.url) setWikiUrl(descData.url);
                 }
 
-                if (plantariumData) {
+                if (plantariumData && !hidePlantarium) {
                     if (plantariumData.taxonUrl) {
                         setPlantariumUrl(plantariumData.taxonUrl);
                     }
@@ -467,14 +471,27 @@ export default function PlantModal({ plant, onClose }) {
                         )}
 
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginTop: '16px' }}>
-                            <a
-                                href={plantariumUrl || buildPlantariumRefUrl(plant.name)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="wiki-link"
-                            >
-                                Открыть на Плантариуме →
-                            </a>
+                            {!hidePlantarium && (
+                                <a
+                                    href={plantariumUrl || buildPlantariumRefUrl(plant.name)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="wiki-link"
+                                >
+                                    Открыть на Плантариуме →
+                                </a>
+                            )}
+
+                            {localEntry?.externalLink && (
+                                <a
+                                    href={localEntry.externalLink.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="wiki-link"
+                                >
+                                    {localEntry.externalLink.label} →
+                                </a>
+                            )}
 
                             {wikiUrl && (
                                 <a
