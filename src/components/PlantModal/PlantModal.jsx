@@ -1,6 +1,6 @@
 import './PlantModal.css';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import {
     getLocalDescription,
     fetchAnyOxytropisDescription,
@@ -99,16 +99,16 @@ export default function PlantModal({ plant, onClose }) {
 
         const initialApiPhoto = plant.default_photo
             ? [
-                  {
-                      id: plant.default_photo.id || 'default',
-                      large:
-                          plant.default_photo.large_url ||
-                          plant.default_photo.medium_url,
-                      thumb:
-                          plant.default_photo.square_url ||
-                          plant.default_photo.medium_url,
-                  },
-              ]
+                {
+                    id: plant.default_photo.id || 'default',
+                    large:
+                        plant.default_photo.large_url ||
+                        plant.default_photo.medium_url,
+                    thumb:
+                        plant.default_photo.square_url ||
+                        plant.default_photo.medium_url,
+                },
+            ]
             : [];
 
         const findLocalImage = async () => {
@@ -220,8 +220,10 @@ export default function PlantModal({ plant, onClose }) {
         };
     }, [plant]);
 
-    const isArcticFlora = /арктическая флора ссср/i.test(sourceLabel);
-    const bookSource = isArcticFlora ? null : resolveBookSource(sourceLabel);
+    const bookSource = useMemo(
+        () => resolveBookSource(sourceLabel, plant?.name),
+        [sourceLabel, plant?.name]
+    );
 
     useEffect(() => {
         let ignore = false;
@@ -255,7 +257,7 @@ export default function PlantModal({ plant, onClose }) {
         return () => {
             ignore = true;
         };
-    }, [bookSource]);
+    }, [bookSource?.url]);
 
     useEffect(() => {
         if (!plant) return;

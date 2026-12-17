@@ -3,6 +3,38 @@ const CACHE_PREFIX = 'plantarium_taxon_v4_';
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const NEGATIVE_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 часа для неудачных попыток
 const PROXY_TIMEOUT_MS = 5000;
+const MAX_CONCURRENT_REQUESTS = 2;
+
+// Очередь запросов, чтобы при загрузке списка из 30+ карточек прокси не блокировал запросы
+let activeRequests = 0;
+const requestQueue = [];
+const inFlightMap = new Map();
+
+function enqueueTask(taskFn) {
+    return new Promise((resolve, reject) => {
+        const run = async () => {
+            activeRequests++;
+            try {
+                const res = await taskFn();
+                resolve(res);
+            } catch (err) {
+                reject(err);
+            } finally {
+                activeRequests--;
+                if (requestQueue.length > 0) {
+                    const next = requestQueue.shift();
+                    next();
+                }
+            }
+        };
+
+        if (activeRequests < MAX_CONCURRENT_REQUESTS) {
+            run();
+        } else {
+            requestQueue.push(run);
+        }
+    });
+}
 
 /**
  * Формирует официальную короткую ссылку Плантариума по латинскому названию вида
@@ -41,12 +73,9 @@ async function fetchWithTimeout(url, signal, timeoutMs = PROXY_TIMEOUT_MS) {
 
 /**
  * Загружает HTML страницы таксона через актуальные CORS-прокси.
- * Примечание: бесплатные публичные прокси периодически недоступны или блокируются,
- * поэтому используется короткий таймаут и фолбэк в null.
  */
 async function fetchHtmlViaProxies(targetUrl, signal) {
     const proxies = [
-        // 1. AllOrigins /get (возвращает JSON с CORS-заголовками)
         async () => {
             const res = await fetchWithTimeout(
                 `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`,
@@ -56,7 +85,6 @@ async function fetchHtmlViaProxies(targetUrl, signal) {
             const data = await res.json();
             return typeof data?.contents === 'string' ? data.contents : null;
         },
-        // 2. CorsProxy.io (работает на публичных доменах вроде github.io)
         async () => {
             if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
                 return null;
@@ -92,7 +120,9 @@ export async function fetchPlantariumTaxonData(latinName, signal) {
     const cleanKey = (latinName || '').trim().split(/\s+/).slice(0, 2).join(' ');
     if (!cleanKey) return null;
 
-    const cacheKey = CACHE_PREFIX + cleanKey.toLowerCase();
+    const normalizedKey = cleanKey.toLowerCase();
+    const cacheKey = CACHE_PREFIX + normalizedKey;
+
     try {
         const cachedRaw = localStorage.getItem(cacheKey);
         if (cachedRaw) {
@@ -106,143 +136,151 @@ export async function fetchPlantariumTaxonData(latinName, signal) {
         // Игнорируем ошибки localStorage
     }
 
-    const refUrl = buildPlantariumRefUrl(cleanKey);
-    const html = await fetchHtmlViaProxies(refUrl, signal);
-
-    if (!html) {
-        if (!signal?.aborted) {
-            try {
-                localStorage.setItem(
-                    cacheKey,
-                    JSON.stringify({ timestamp: Date.now(), data: null })
-                );
-            } catch {
-                // Игнорируем переполнение localStorage
-            }
-        }
-        return null;
+    if (inFlightMap.has(normalizedKey)) {
+        return inFlightMap.get(normalizedKey);
     }
 
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(html, 'text/html');
+    const promise = enqueueTask(async () => {
+        if (signal?.aborted) return null;
 
-    // 1. Точный URL карточки вида (/page/view/item/XXXX.html)
-    const canonicalHref = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
-    const taxonUrl = canonicalHref
-        ? new URL(canonicalHref, PLANTARIUM_BASE).href
-        : refUrl;
+        const refUrl = buildPlantariumRefUrl(cleanKey);
+        const html = await fetchHtmlViaProxies(refUrl, signal);
 
-    // 2. Фотографии и географические подписи к ним (места находок -> ареал)
-    const photos = [];
-    const locations = new Set();
-
-    doc.querySelectorAll('a[href*="/page/image/id/"]').forEach((link) => {
-        const img = link.querySelector('img');
-        if (!img) return;
-
-        const rawSrc = img.getAttribute('src') || img.getAttribute('data-src');
-        if (!rawSrc) return;
-
-        const thumbUrl = new URL(rawSrc, PLANTARIUM_BASE).href;
-        if (/(logo|icon|banner|no_photo|placeholder)/i.test(thumbUrl)) return;
-
-        const largeUrl = thumbUrl
-            .replace('/thumbs/', '/large/')
-            .replace('/small/', '/large/');
-
-        const cardBox = link.closest('div, figure, li, td') || link.parentElement;
-        const caption = (cardBox?.textContent || '').replace(/\s+/g, ' ').trim();
-
-        if (caption && caption.length > 8) {
-            locations.add(caption);
+        if (!html) {
+            if (!signal?.aborted) {
+                try {
+                    localStorage.setItem(
+                        cacheKey,
+                        JSON.stringify({ timestamp: Date.now(), data: null })
+                    );
+                } catch {
+                    // Игнорируем переполнение localStorage
+                }
+            }
+            return null;
         }
 
-        const imagePageUrl = new URL(link.getAttribute('href'), PLANTARIUM_BASE).href;
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
 
-        if (!photos.some((p) => p.thumb === thumbUrl)) {
-            photos.push({
-                id: `plantarium-${photos.length}-${cleanKey}`,
-                thumb: thumbUrl,
-                large: largeUrl,
-                caption,
-                pageUrl: imagePageUrl,
-                source: 'Плантариум',
-            });
-        }
-    });
+        const canonicalHref = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
+        const taxonUrl = canonicalHref
+            ? new URL(canonicalHref, PLANTARIUM_BASE).href
+            : refUrl;
 
-    // Пропускаем первые 2 технических изображения страницы
-    const filteredPhotos = photos.slice(2, 14);
+        const photos = [];
+        const locations = new Set();
 
-    // 3. Русскоязычные названия (строго кириллические, без навигации страницы)
-    const russianNames = [];
-    const navNoiseRe = /(русскоязычные|научные|синонимы|описание таксона|галерея субтаксонов|перечень субтаксонов|показать раздел|систематика|авторы таксона|красные книги)/i;
+        doc.querySelectorAll('a[href*="/page/image/id/"]').forEach((link) => {
+            const img = link.querySelector('img');
+            if (!img) return;
 
-    doc.querySelectorAll('h2, h3, div, p, strong').forEach((el) => {
-        if (/русскоязычные названия/i.test(el.textContent || '')) {
-            const container = el.parentElement;
-            if (container) {
-                container.querySelectorAll('li, p, div, span').forEach((node) => {
-                    if (node.children.length > 0) return;
-                    const text = (node.textContent || '').replace(/\s+/g, ' ').trim();
-                    if (
-                        text &&
-                        text.length > 3 &&
-                        text.length < 70 &&
-                        /[а-яё]/i.test(text) &&
-                        !/^[a-z\s.-]+$/i.test(text) &&
-                        !navNoiseRe.test(text)
-                    ) {
-                        russianNames.push(text);
-                    }
+            const rawSrc = img.getAttribute('src') || img.getAttribute('data-src');
+            if (!rawSrc) return;
+
+            const thumbUrl = new URL(rawSrc, PLANTARIUM_BASE).href;
+            if (/(logo|icon|banner|no_photo|placeholder)/i.test(thumbUrl)) return;
+
+            const largeUrl = thumbUrl
+                .replace('/thumbs/', '/large/')
+                .replace('/small/', '/large/');
+
+            const cardBox = link.closest('div, figure, li, td') || link.parentElement;
+            const caption = (cardBox?.textContent || '').replace(/\s+/g, ' ').trim();
+
+            if (caption && caption.length > 8) {
+                locations.add(caption);
+            }
+
+            const imagePageUrl = new URL(link.getAttribute('href'), PLANTARIUM_BASE).href;
+
+            if (!photos.some((p) => p.thumb === thumbUrl)) {
+                photos.push({
+                    id: `plantarium-${photos.length}-${cleanKey}`,
+                    thumb: thumbUrl,
+                    large: largeUrl,
+                    caption,
+                    pageUrl: imagePageUrl,
+                    source: 'Плантариум',
                 });
             }
-        }
-    });
+        });
 
-    // 4. Ключевые признаки
-    const traits = [];
-    doc.querySelectorAll('table tr').forEach((tr) => {
-        const cells = tr.querySelectorAll('td, th');
-        if (cells.length >= 2) {
-            const key = (cells[0].textContent || '').replace(/\s+/g, ' ').trim();
-            const val = (cells[1].textContent || '').replace(/\s+/g, ' ').trim();
-            if (key && val && key.length < 45 && val.length < 140) {
-                traits.push(`${key}: ${val}`);
+        // Пропускаем первые 2 технических изображения страницы
+        const filteredPhotos = photos.slice(2, 14);
+
+        const russianNames = [];
+        const navNoiseRe = /(русскоязычные|научные|синонимы|описание таксона|галерея субтаксонов|перечень субтаксонов|показать раздел|систематика|авторы таксона|красные книги)/i;
+
+        doc.querySelectorAll('h2, h3, div, p, strong').forEach((el) => {
+            if (/русскоязычные названия/i.test(el.textContent || '')) {
+                const container = el.parentElement;
+                if (container) {
+                    container.querySelectorAll('li, p, div, span').forEach((node) => {
+                        if (node.children.length > 0) return;
+                        const text = (node.textContent || '').replace(/\s+/g, ' ').trim();
+                        if (
+                            text &&
+                            text.length > 3 &&
+                            text.length < 70 &&
+                            /[а-яё]/i.test(text) &&
+                            !/^[a-z\s.-]+$/i.test(text) &&
+                            !navNoiseRe.test(text)
+                        ) {
+                            russianNames.push(text);
+                        }
+                    });
+                }
             }
+        });
+
+        const traits = [];
+        doc.querySelectorAll('table tr').forEach((tr) => {
+            const cells = tr.querySelectorAll('td, th');
+            if (cells.length >= 2) {
+                const key = (cells[0].textContent || '').replace(/\s+/g, ' ').trim();
+                const val = (cells[1].textContent || '').replace(/\s+/g, ' ').trim();
+                if (key && val && key.length < 45 && val.length < 140) {
+                    traits.push(`${key}: ${val}`);
+                }
+            }
+        });
+
+        const redBooks = [];
+        doc.querySelectorAll('a[href*="/page/redbook/"]').forEach((a) => {
+            const title = (a.textContent || '').trim();
+            if (title) redBooks.push(title);
+        });
+
+        const uniqueLocations = [...locations].slice(0, 6);
+        const spreadFromLocations =
+            uniqueLocations.length > 0
+                ? `По данным фотонаблюдений на Плантариуме: ${uniqueLocations.join('; ')}.`
+                : '';
+
+        const result = {
+            taxonUrl,
+            photos: filteredPhotos,
+            russianNames: [...new Set(russianNames)].slice(0, 4),
+            traitsSummary: traits.length > 0 ? `Ключевые признаки (Плантариум): ${traits.join('; ')}.` : '',
+            spreadFromLocations,
+            redBooks: [...new Set(redBooks)],
+        };
+
+        try {
+            localStorage.setItem(
+                cacheKey,
+                JSON.stringify({ timestamp: Date.now(), data: result })
+            );
+        } catch {
+            // Игнорируем переполнение localStorage
         }
+
+        return result;
+    }).finally(() => {
+        inFlightMap.delete(normalizedKey);
     });
 
-    // 5. Указания в Красных книгах
-    const redBooks = [];
-    doc.querySelectorAll('a[href*="/page/redbook/"]').forEach((a) => {
-        const title = (a.textContent || '').trim();
-        if (title) redBooks.push(title);
-    });
-
-    const uniqueLocations = [...locations].slice(0, 6);
-    const spreadFromLocations =
-        uniqueLocations.length > 0
-            ? `По данным фотонаблюдений на Плантариуме: ${uniqueLocations.join('; ')}.`
-            : '';
-
-    const result = {
-        taxonUrl,
-        photos: filteredPhotos,
-        russianNames: [...new Set(russianNames)].slice(0, 4),
-        traitsSummary: traits.length > 0 ? `Ключевые признаки (Плантариум): ${traits.join('; ')}.` : '',
-        spreadFromLocations,
-        redBooks: [...new Set(redBooks)],
-    };
-
-    try {
-        localStorage.setItem(
-            cacheKey,
-            JSON.stringify({ timestamp: Date.now(), data: result })
-        );
-    } catch {
-        // Игнорируем переполнение localStorage
-    }
-
-    return result;
+    inFlightMap.set(normalizedKey, promise);
+    return promise;
 }
