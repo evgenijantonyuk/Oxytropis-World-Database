@@ -13,7 +13,7 @@ export const BOOK_FILES_MAP = [
     },
     {
         match: /флора западной сибири|крылов/i,
-        url: './public/assets/books/Kryl.Oxytropis.pdf',
+        url: 'assets/books/Kryl.Oxytropis.pdf',
         citation: 'Крылов П. Н. Флора Западной Сибири. Вып. 7. — Томск: Изд-во Том. ун-та, 1933. — С. 1449–1818.',
     },
     {
@@ -258,7 +258,7 @@ export const BOOK_FILES_MAP = [
     },
     {
         match: /plantarium.*oxytropis.*inaria|powo.*oxytropis.*inaria|inaturalist.*oxytropis.*inaria|nsc\.ru.*3304/i,
-        url: './public/assets/books/Kryl.Oxytropis.pdf',
+        url: 'assets/books/Kryl.Oxytropis.pdf',
         citation: 'Крылов П. Н. Род Oxytropis DC. // Флора Западной Сибири. Вып. 7. — Томск: Изд-во Том. ун-та, 1933. — С. 1764–1766; Положий А. В. Род Oxytropis DC. // Флора Сибири. Т. 9. — Новосибирск: Наука, 1994. — С. 128 / Плантариум: Oxytropis inaria (Pall.) DC..',
     },
     {
@@ -784,7 +784,7 @@ export const BOOK_FILES_MAP = [
     },
     {
         match: /флора западной сибири.*oxytropis.*alpestris|plantarium.*oxytropis.*alpestris/i,
-        url: './public/assets/books/Kryl.Oxytropis.pdf',
+        url: 'assets/books/Kryl.Oxytropis.pdf',
         citation: 'Крылов П. Н. Oxytropis alpestris Schischk. // Флора Западной Сибири. Вып. 7. Томск, 1933 / Шишкин Б. К. Систематические заметки по материалам Гербария им. П. Н. Крылова при Томском университете. 1932. № 7–8. С. 4–5 / Плантариум: Oxytropis alpestris Schischk.',
     },
     {
