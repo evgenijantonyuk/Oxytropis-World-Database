@@ -2,10 +2,9 @@ import { getCachedResponse, setCachedResponse } from '../utils/apiCache';
 
 const BASE_URL = ['https://', 'api.', 'inaturalist.org', '/v1'].join('');
 
-// 1. Кэшированный запрос списка (для App.jsx)
 export async function fetchOxytropisList(query = '', page = 1, signal) {
     const normalizedQuery = query.trim().toLowerCase();
-    const cacheKey = `list_${normalizedQuery}_p${page}`;
+    const cacheKey = `list_active_${normalizedQuery}_p${page}`;
 
     const cached = getCachedResponse(cacheKey);
     if (cached) {
@@ -15,6 +14,7 @@ export async function fetchOxytropisList(query = '', page = 1, signal) {
     const params = new URLSearchParams({
         taxon_id: '72276',
         rank: 'species',
+        is_active: 'true',
         per_page: '28',
         page: String(page),
         locale: 'ru',
@@ -37,12 +37,11 @@ export async function fetchOxytropisList(query = '', page = 1, signal) {
     return data;
 }
 
-// 2. Кэшированный запрос подсказок для автодополнения (для SearchAutocomplete.jsx)
 export async function fetchOxytropisSuggestions(query, signal) {
     const normalizedQuery = (query || '').trim().toLowerCase();
     if (!normalizedQuery) return [];
 
-    const cacheKey = `suggest_${normalizedQuery}`;
+    const cacheKey = `suggest_active_${normalizedQuery}`;
     const cached = getCachedResponse(cacheKey);
     if (cached) {
         return cached;
@@ -51,6 +50,7 @@ export async function fetchOxytropisSuggestions(query, signal) {
     const params = new URLSearchParams({
         taxon_id: '72276',
         rank: 'species',
+        is_active: 'true',
         per_page: '10',
         q: normalizedQuery,
         locale: 'ru',
@@ -69,7 +69,7 @@ export async function fetchOxytropisSuggestions(query, signal) {
     setCachedResponse(cacheKey, results);
     return results;
 }
-// 3. Кэшированный запрос фотографий таксона по ID (для PlantModal.jsx)
+
 export async function fetchTaxonPhotos(taxonId, signal) {
     if (!taxonId || String(taxonId).startsWith('local-')) return [];
 

@@ -13,7 +13,7 @@ export const BOOK_FILES_MAP = [
     },
     {
         match: /флора западной сибири|крылов/i,
-        url: 'https://herba.msu.ru/shipunov/school/sch-ru.htm',
+        url: './public/assets/books/Kryl.Oxytropis.pdf',
         citation: 'Крылов П. Н. Флора Западной Сибири. Вып. 7. — Томск: Изд-во Том. ун-та, 1933. — С. 1449–1818.',
     },
     {
@@ -258,7 +258,7 @@ export const BOOK_FILES_MAP = [
     },
     {
         match: /plantarium.*oxytropis.*inaria|powo.*oxytropis.*inaria|inaturalist.*oxytropis.*inaria|nsc\.ru.*3304/i,
-        url: 'https://www.plantarium.ru/ref/Oxytropis+inaria',
+        url: './public/assets/books/Kryl.Oxytropis.pdf',
         citation: 'Крылов П. Н. Род Oxytropis DC. // Флора Западной Сибири. Вып. 7. — Томск: Изд-во Том. ун-та, 1933. — С. 1764–1766; Положий А. В. Род Oxytropis DC. // Флора Сибири. Т. 9. — Новосибирск: Наука, 1994. — С. 128 / Плантариум: Oxytropis inaria (Pall.) DC..',
     },
     {
@@ -784,7 +784,7 @@ export const BOOK_FILES_MAP = [
     },
     {
         match: /флора западной сибири.*oxytropis.*alpestris|plantarium.*oxytropis.*alpestris/i,
-        url: 'https://www.plantarium.ru/ref/Oxytropis+alpestris',
+        url: './public/assets/books/Kryl.Oxytropis.pdf',
         citation: 'Крылов П. Н. Oxytropis alpestris Schischk. // Флора Западной Сибири. Вып. 7. Томск, 1933 / Шишкин Б. К. Систематические заметки по материалам Гербария им. П. Н. Крылова при Томском университете. 1932. № 7–8. С. 4–5 / Плантариум: Oxytropis alpestris Schischk.',
     },
     {
@@ -807,7 +807,66 @@ export const BOOK_FILES_MAP = [
         url: `./assets/books/oxytropis-heterophylla.pdf`,
         citation: 'Антонюк Е. В., Косачев П. А., Смирнов С. В. Oxytropis heterophylla Bunge (Fabaceae) — новый вид для флоры России // Turczaninowia. 2019. Т. 22, № 2. С. 181–186. DOI: 10.14258/turczaninowia.22.2.14',
     },
-
+    {
+        match: /определитель.*монголии.*oxytropis.*viridiflava/i,
+        url: `./assets/books/grubov-1982-mongolia.pdf`,
+        citation: 'Грубов В. И. Определитель сосудистых растений Монголии (с атласом). Л.: Наука, 1982. С. 166.',
+    },
+    {
+        match: /арктическая.*флора.*ссср.*oxytropis.*uschakovii/i,
+        url: `./assets/books/arctic-flora-ussr-9-2.pdf`,
+        citation: 'Юрцев Б. А. Род Oxytropis DC. — Остролодочник // Арктическая флора СССР. Вып. IX, ч. 2. Семейство Leguminosae. Л.: Наука, 1986. С. 104, 178.',
+    },
+    {
+        match: /сосудистые.*растения.*дальнего.*востока.*oxytropis.*vassilczenkoi/i,
+        url: `./assets/books/vascular-plants-soviet-far-east-4.pdf`,
+        citation: 'Павлова Н. С. Род Остролодочник — Oxytropis DC. // Сосудистые растения советского Дальнего Востока. Т. 4. Л.: Наука, 1989. С. 253.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*gebleriana/i,
+        url: `https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/`,
+        citation: 'Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. XIII. М.; Л.: Изд-во АН СССР, 1948. С. 79.',
+    },
+    {
+        match: /флора.*кавказа.*oxytropis.*lupinoides/i,
+        url: `./assets/books/grossheim-flora-caucasus-5.pdf`,
+        citation: 'Гроссгейм А. А. Род Oxytropis DC. — Остролодочник // Флора Кавказа. 2-е изд. Т. 5. М.; Л.: Изд-во АН СССР, 1952. С. 339, 448.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*approximata/i,
+        url: `https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/`,
+        citation: 'Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. XIII. М.; Л.: Изд-во АН СССР, 1948. С. 24.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*ammophila/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. XIII. М.; Л.: Изд-во АН СССР, 1948. С. 69.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*aulieatensis/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. XIII. М.; Л.: Изд-во АН СССР, 1948. С. 87.',
+    },
+    {
+        match: /flora.*of.*china.*oxytropis.*imbricata/i,
+        url: 'http://efloras.org',
+        citation: 'Zhu X., Welsh S. L., Ohashi H. Oxytropis imbricata Kom. // Flora of China. Vol. 10 (Fabaceae). Beijing: Science Press; St. Louis: Missouri Botanical Garden Press, 2010. P. 486.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*integripetala/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. XIII. М.; Л.: Изд-во АН СССР, 1948. С. 113.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*karataviensis/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. XIII. М.; Л.: Изд-во АН СССР, 1948. С. 86.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*todomoshiriensis/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948. — С. 95.',
+    },
 
 ]
 export function resolveBookSource(sourceLabel, speciesName = '') {
