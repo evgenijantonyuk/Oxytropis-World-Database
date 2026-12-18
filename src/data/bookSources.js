@@ -388,7 +388,7 @@ export const BOOK_FILES_MAP = [
     },
     {
         match: /plantarium.*oxytropis.*michelsonii|powo.*oxytropis.*michelsonii|inaturalist.*oxytropis.*michelsonii|флора ссср.*oxytropis.*michelsonii/i,
-        url: 'https://plantarium.ru',
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
         citation: 'Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948 / Плантариум: Oxytropis michelsonii B.Fedtsch.',
     },
     {
@@ -866,6 +866,36 @@ export const BOOK_FILES_MAP = [
         match: /флора.*ссср.*oxytropis.*todomoshiriensis/i,
         url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
         citation: 'Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948. — С. 95.',
+    },
+    {
+        match: /флора.*сибири.*oxytropis.*scheludjakovae/i,
+        url: 'http://nskhuman.ru/shipunov/biblbook.php?nbook=12952',
+        citation: 'Положий А. В. Oxytropis DC. — Остролодочник // Флора Сибири. Т. 9: Fabaceae (Leguminosae). — Новосибирск: Наука, 1994. — С. 113.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*saurica/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948. — С. 83.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*gorbunovii/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Борисова А. Г. Oxytropis gorbunovii Boriss. // Труды Таджикской базы АН СССР. 1936. Т. 2. С. 168; Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948.',
+    },
+    {
+        match: /powo.*oxytropis.*hypoglottoides/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:511537-1',
+        citation: 'Ali S. I. New taxa and combinations in the genus Oxytropis (Leguminosae) from Pakistan // Kew Bulletin. 1973. Vol. 28, № 2. P. 306 / Plants of the World Online (POWO): Oxytropis hypoglottoides (Baker) Ali.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*glandulosa/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948. — С. 224.',
+    },
+    {
+        match: /powo.*oxytropis.*datongensis/i,
+        url: 'https://kew.org',
+        citation: 'Wu Y. H. Oxytropis datongensis Y.H.Wu // Flora Kunlunica. Vol. 2. — Chongqing: Chongqing Publishing House, 2015. — P. 736 / Plants of the World Online (POWO).',
     },
 
 ]
