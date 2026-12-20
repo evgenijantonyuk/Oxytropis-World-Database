@@ -317,8 +317,8 @@ export const BOOK_FILES_MAP = [
         citation: 'Bunge A. Generis Oxytropis DC. species // Mémoires de l\'Académie Impériale des Sciences de St.-Pétersbourg, Sér. 7. 1874. T. 22, № 1. P. 17; Zhu X. Y., Welsh S. L., Ohashi H. Oxytropis // Flora of China. Vol. 10. — Beijing: Science Press; St. Louis: Missouri Botanical Garden Press, 2010. P. 457, 497–498.',
     },
     {
-        match: /tela botanica.*oxytropis.*amethystea|powo.*oxytropis.*amethystea|florealpes.*oxytropis.*amethystea|inaturalist.*oxytropis.*amethystea/i,
-        url: 'https://www.tela-botanica.org/bdtfx-nn-47232',
+        match: /powo.*oxytropis.*amethystea|florealpes.*oxytropis.*amethystea|inaturalist.*oxytropis.*amethystea/i,
+        url: 'https://www.inaturalist.org/taxa/1183274-Oxytropis-amethystea',
         citation: 'Arvet-Touvet C. Essai sur les plantes du Dauphiné: diagnose des espèces nouvelles ou douteuses. — Grenoble: Impr. de Prudhomme, 1871. P. 24; POWO / Tela Botanica: Oxytropis amethystea Arv.-Touv.',
     },
     {
@@ -418,7 +418,7 @@ export const BOOK_FILES_MAP = [
     },
     {
         match: /флора ссср.*oxytropis.*carpatica|flora europaea.*oxytropis.*carpatica|botany\.cz.*oxytropis.*carpatica|powo.*oxytropis.*carpatica|inaturalist.*oxytropis.*carpatica/i,
-        url: 'https://botany.cz',
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
         citation: 'Uechtritz R. Oxytropis carpatica // Österreichische Botanische Zeitschrift. 1864. Bd. 14, № 7. S. 218–219; Васильченко И. Т., Федченко Б. А. Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948. С. 16; Leins P., Merxmüller H. Oxytropis // Flora Europaea. Vol. 2. 1968. P. 125.',
     },
     {
@@ -894,9 +894,41 @@ export const BOOK_FILES_MAP = [
     },
     {
         match: /powo.*oxytropis.*datongensis/i,
-        url: 'https://kew.org',
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77157995-1',
         citation: 'Wu Y. H. Oxytropis datongensis Y.H.Wu // Flora Kunlunica. Vol. 2. — Chongqing: Chongqing Publishing House, 2015. — P. 736 / Plants of the World Online (POWO).',
     },
+    {
+        match: /powo.*oxytropis.*beringensis|арктическая.*флора.*ссср.*oxytropis.*beringensis/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:930543-1',
+        citation: 'Юрцев Б. А. Род Oxytropis DC. — Остролодочник // Арктическая флора СССР. Вып. IX, ч. 2. Семейство Leguminosae. — Л.: Наука, 1986. — С. 107, 179 / Plants of the World Online (POWO): Oxytropis beringensis Jurtzev.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*caespitosula/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Гончаров Н. Ф. Новые виды рода Oxytropis DC. // Ботанические материалы Гербария Ботанического института им. В. Л. Комарова АН СССР. 1947. Т. 10. С. 86; Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948.',
+    },
+    {
+        match: /powo.*oxytropis.*assiensis|flora.*china.*oxytropis.*assiensis/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:511303-1',
+        citation: 'Васильченко И. Т. Новые виды рода Oxytropis DC. // Ботанические материалы Гербария Ботанического института им. В. Л. Комарова АН СССР. — 1960. — Т. 20. — С. 246 / Flora of China (eFloras) / Plants of the World Online (POWO): Oxytropis assiensis Vassilcz.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*nivea/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А., Шишкин Б. К. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 80: Oxytropis nivea Bunge.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*eriocarpa|флора.*сибири.*oxytropis.*eriocarpa|oxytropis.*komei/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А., Шишкин Б. К. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 176 (Oxytropis eriocarpa Bunge, syn. O. komei Saposhn.) / Положий А. В. Oxytropis DC. // Флора Сибири. Т. 9: Fabaceae (Leguminosae). — Новосибирск: Наука, 1994. — С. 119.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*subverticillaris/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А., Шишкин Б. К. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 202: Oxytropis subverticillaris C.A.Mey.',
+    },
+
+
 
 ]
 export function resolveBookSource(sourceLabel, speciesName = '') {

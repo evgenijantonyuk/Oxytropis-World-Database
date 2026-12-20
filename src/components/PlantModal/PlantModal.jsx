@@ -228,6 +228,12 @@ export default function PlantModal({ plant, onClose }) {
     useEffect(() => {
         let ignore = false;
 
+        // 1. Сначала проверяем прямую ссылку из карточки вида (sourceUrl)
+        if (localEntry?.sourceUrl) {
+            setResolvedBookUrl(localEntry.sourceUrl);
+            return;
+        }
+
         if (!bookSource?.url) {
             setResolvedBookUrl('');
             return;
@@ -257,7 +263,8 @@ export default function PlantModal({ plant, onClose }) {
         return () => {
             ignore = true;
         };
-    }, [bookSource?.url]);
+    }, [localEntry?.sourceUrl, bookSource?.url]);
+
 
     useEffect(() => {
         if (!plant) return;
