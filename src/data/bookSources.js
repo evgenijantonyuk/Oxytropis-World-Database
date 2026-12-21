@@ -927,8 +927,51 @@ export const BOOK_FILES_MAP = [
         url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
         citation: 'Васильченко И. Т., Федченко Б. А., Шишкин Б. К. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 202: Oxytropis subverticillaris C.A.Mey.',
     },
-
-
+    {
+        match: /флора.*ссср.*oxytropis.*alpicola|флора.*сибири.*oxytropis.*alpicola/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А., Шишкин Б. К. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 36 / Положий А. В. Oxytropis DC. // Флора Сибири. Т. 9: Fabaceae (Leguminosae). — Новосибирск: Наука, 1994. — С. 83: Oxytropis alpicola Turcz.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*katangensis|флора.*сибири.*oxytropis.*katangensis/i,
+        url: 'https://phantastike.com',
+        citation: 'Васильченко И. Т., Федченко Б. А., Шишкин Б. К. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 99 / Положий А. В. Oxytropis DC. // Флора Сибири. Т. 9: Fabaceae (Leguminosae). — Новосибирск: Наука, 1994. — С. 96: Oxytropis katangensis Basil.',
+    },
+    {
+        match: /phytotaxa.*oxytropis.*ocrensis|flora.*italia.*oxytropis.*ocrensis|powo.*oxytropis.*ocrensis/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77176616-1',
+        citation: 'Conti F., Pennesi R., Uzunov D., Bracchetti L., Bartolucci F. A new species of Oxytropis (Fabaceae) from Central Apennines (Italy) // Phytotaxa. — 2018. — Vol. 336, № 1. — P. 69–81 (p. 77) / Portale della Flora d’Italia / Plants of the World Online (POWO): Oxytropis ocrensis F.Conti & Bartolucci.',
+    },
+    {
+        match: /powo.*oxytropis.*argyroleuca|flora.*turkey.*oxytropis.*argyroleuca/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:511298-1',
+        citation: 'Bornmüller J. Novitiae florae orientalis. Series II // Repertorium Specierum Novarum Regni Vegetabilis. — 1906. — Vol. 3. — P. 131 / Karaman Erkul S., Aytaç Z. The revision of the genus Oxytropis (Leguminosae) in Turkey // Turkish Journal of Botany. — 2013. — Vol. 37. — P. 24–38 / Plants of the World Online (POWO): Oxytropis argyroleuca Bornm.',
+    },
+    {
+        match: /powo.*oxytropis.*korabensis|euro\+med.*oxytropis.*korabensis|flora.*europaea.*oxytropis.*korabensis/i,
+        url: 'https://kew.org',
+        citation: 'Kümmerle J. B., Jávorka S. Novitates florae Albanicae // Botanikai Közlemények. — 1920. — Vol. 19. — P. 24 (sub Oxytropis sericea subsp. korabensis) / Hill A. W. Index Kewensis, Suppl. 7. — 1929. — P. 173 / Plants of the World Online (POWO): Oxytropis korabensis (Kümmerle & Jáv.) A.W.Hill.',
+    },
+    {
+        match: /флора.*западной.*сибири.*oxytropis.*ladyginii|крылов.*oxytropis.*ladyginii/i,
+        url: 'assets/books/Kryl.Oxytropis.pdf',
+        citation: 'Крылов П. Н. Новые виды растений из Томской губернии // Труды Императорского С.-Петербургского ботанического сада. — 1903. — Т. 21, вып. 1. — С. 5; Крылов П. Н. Род Oxytropis DC. // Флора Западной Сибири. Вып. 7. — Томск: Изд-во Том. ун-та, 1933. — С. 1713–1766: Oxytropis ladyginii Krylov.',
+    },
+    {
+        match: /ботанические.*материалы.*oxytropis.*rhodontha|флора.*таджикской.*ссср.*oxytropis.*rhodontha|powo.*oxytropis.*rhodontha/i,
+        url: 'https://kew.org',
+        citation: 'Васильченко И. Т. Новые виды рода Oxytropis DC. // Ботанические материалы Гербария Ботанического института им. В. Л. Комарова АН СССР. — 1960. — Т. 20. — С. 244 / Абдусалямова Л. Н. Oxytropis DC. — Остролодочник // Флора Таджикской ССР. Т. 5. — Л.: Наука, 1978. — С. 426–496 / Plants of the World Online (POWO): Oxytropis rhodontha Vassilcz.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*itoana|сосудистые.*растения.*дальнего.*востока.*oxytropis.*itoana/i,
+        url: 'https://phantastike.com',
+        citation: 'Васильченко И. Т., Федченко Б. А., Шишкин Б. К. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 1–229 / Павлова Н. С. Род Остролодочник — Oxytropis DC. // Сосудистые растения советского Дальнего Востока. Т. 4 / отв. ред. С. С. Харкевич. — Л.: Наука, 1989. — С. 239–266: Oxytropis itoana Tatew.',
+    },
+    {
+        match: /flora.*china.*oxytropis.*maqinensis|efloras.*oxytropis.*maqinensis|powo.*oxytropis.*maqinensis/i,
+        url: 'https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=250094227',
+        citation: 'Wu Y. H. New taxa of Oxytropis from Qinghai // Acta Botanica Yunnanica. — 1996. — Vol. 18, № 1. — P. 43 / Zhu X. Y., Welsh S. L., Ohashi H. Oxytropis DC. // Flora of China. Vol. 10 (Fabaceae). — Beijing: Science Press; St. Louis: Missouri Botanical Garden Press, 2010 / Plants of the World Online (POWO): Oxytropis maqinensis Y.H.Wu.',
+    },
 
 ]
 export function resolveBookSource(sourceLabel, speciesName = '') {
