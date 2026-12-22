@@ -32,7 +32,10 @@ function stripHtml(html) {
 
 export default function PlantCard({ plant, onSelect }) {
     const localEntry = getLocalDescription(plant.name);
-    const localImageUrl = localEntry?.image || getLocalImageUrl(plant.name);
+    const localImageUrl =
+        getLocalImageUrl(plant.name) ||
+        (localEntry?.image?.startsWith('http') ? localEntry.image : null);
+
     const apiPhotoUrl = plant.default_photo?.medium_url;
 
     const allSources = [localImageUrl, apiPhotoUrl].filter(Boolean);
