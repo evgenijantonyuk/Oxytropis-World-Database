@@ -12,7 +12,24 @@ import {
     buildPlantariumRefUrl,
 } from '../../api/plantariumApi.js';
 
-const LOCAL_EXTENSIONS = ['webp', 'jpg', 'jpeg', 'png'];
+const imageModules = import.meta.glob('/public/images/*.{webp,jpg,jpeg,png}', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+});
+
+const localImagesMap = {};
+for (const [path, url] of Object.entries(imageModules)) {
+    const fileName = path.split('/').pop();
+    const baseName = fileName.replace(/\.[^.]+$/, '');
+    localImagesMap[baseName] = url;
+}
+
+function getLocalImageUrl(name) {
+    if (!name) return null;
+    const cleanName = name.trim().split(/\s+/).slice(0, 2).join('_');
+    return localImagesMap[cleanName] || null;
+}
 
 function stripHtml(html) {
     if (!html) return '';
@@ -94,9 +111,6 @@ export default function PlantModal({ plant, onClose }) {
 
         setWikiUrl(plant.wikipedia_url || '');
 
-        const baseUrl = import.meta.env.BASE_URL || '/';
-        const cleanName = plant.name.trim().split(/\s+/).slice(0, 2).join('_');
-
         const initialApiPhoto = plant.default_photo
             ? [
                 {
@@ -111,30 +125,16 @@ export default function PlantModal({ plant, onClose }) {
             ]
             : [];
 
-        const findLocalImage = async () => {
-            const candidates = [
-                ...(localEntry?.image ? [localEntry.image] : []),
-                ...LOCAL_EXTENSIONS.map((ext) => `${baseUrl}images/${cleanName}.${ext}`),
-            ];
+        const localUrl = localEntry?.image || getLocalImageUrl(plant.name);
+        const initialLocalPhoto = localUrl
+            ? [{ id: 'local-photo', large: localUrl, thumb: localUrl }]
+            : [];
 
-            for (const candidateUrl of candidates) {
-                const exists = await new Promise((resolve) => {
-                    const img = new Image();
-                    img.onload = () => resolve(true);
-                    img.onerror = () => resolve(false);
-                    img.src = candidateUrl;
-                });
-                if (exists) return candidateUrl;
-            }
-            return null;
-        };
-
-        setGalleryPhotos(initialApiPhoto);
+        setGalleryPhotos([...initialLocalPhoto, ...initialApiPhoto]);
 
         async function loadDetails() {
             try {
-                const [localUrl, photos, descData, plantariumData] = await Promise.all([
-                    findLocalImage(),
+                const [photos, descData, plantariumData] = await Promise.all([
                     fetchTaxonPhotos(plant.id, controller.signal),
                     fetchAnyOxytropisDescription(plant, controller.signal),
                     hidePlantarium
@@ -145,13 +145,10 @@ export default function PlantModal({ plant, onClose }) {
                 if (ignore) return;
 
                 const apiPhotos = photos.length > 0 ? photos : initialApiPhoto;
-                const localPhotoList = localUrl
-                    ? [{ id: 'local-photo', large: localUrl, thumb: localUrl }]
-                    : [];
                 const plantariumPhotos = plantariumData?.photos || [];
 
                 const rawGallery = [
-                    ...localPhotoList,
+                    ...initialLocalPhoto,
                     ...plantariumPhotos,
                     ...apiPhotos,
                 ];
@@ -228,7 +225,6 @@ export default function PlantModal({ plant, onClose }) {
     useEffect(() => {
         let ignore = false;
 
-        // 1. Сначала проверяем прямую ссылку из карточки вида (sourceUrl)
         if (localEntry?.sourceUrl) {
             setResolvedBookUrl(localEntry.sourceUrl);
             return;

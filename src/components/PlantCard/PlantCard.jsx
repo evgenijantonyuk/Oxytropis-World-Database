@@ -6,12 +6,23 @@ import {
     fetchTaxonAuthor,
 } from '../../data/oxytropisDescriptions.js';
 
-const LOCAL_EXTENSIONS = ['webp', 'jpg', 'jpeg', 'png'];
+const imageModules = import.meta.glob('/public/images/*.{webp,jpg,jpeg,png}', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+});
 
-function buildLocalImageUrls(name) {
-    const baseUrl = import.meta.env.BASE_URL || '/';
-    const cleanName = (name || '').trim().split(/\s+/).slice(0, 2).join('_');
-    return LOCAL_EXTENSIONS.map((ext) => `${baseUrl}images/${cleanName}.${ext}`);
+const localImagesMap = {};
+for (const [path, url] of Object.entries(imageModules)) {
+    const fileName = path.split('/').pop();
+    const baseName = fileName.replace(/\.[^.]+$/, '');
+    localImagesMap[baseName] = url;
+}
+
+function getLocalImageUrl(name) {
+    if (!name) return null;
+    const cleanName = name.trim().split(/\s+/).slice(0, 2).join('_');
+    return localImagesMap[cleanName] || null;
 }
 
 function stripHtml(html) {
@@ -20,8 +31,11 @@ function stripHtml(html) {
 }
 
 export default function PlantCard({ plant, onSelect }) {
-    const localCandidates = buildLocalImageUrls(plant.name);
+    const localEntry = getLocalDescription(plant.name);
+    const localImageUrl = localEntry?.image || getLocalImageUrl(plant.name);
     const apiPhotoUrl = plant.default_photo?.medium_url;
+
+    const allSources = [localImageUrl, apiPhotoUrl].filter(Boolean);
 
     const [attemptIndex, setAttemptIndex] = useState(0);
 
@@ -29,13 +43,8 @@ export default function PlantCard({ plant, onSelect }) {
         setAttemptIndex(0);
     }, [plant.name]);
 
-    const allSources = apiPhotoUrl
-        ? [...localCandidates, apiPhotoUrl]
-        : localCandidates;
-
     const currentSrc = allSources[attemptIndex] || null;
 
-    const localEntry = getLocalDescription(plant.name);
     const description = localEntry
         ? localEntry.text
         : stripHtml(plant.wikipedia_summary);
