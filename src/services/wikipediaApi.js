@@ -1,3 +1,19 @@
+const WIKI_TIMEOUT_MS = 4000;
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = WIKI_TIMEOUT_MS) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+        return await fetch(url, {
+            ...options,
+            signal: controller.signal,
+        });
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 export function parseWikipediaUrl(url) {
     if (!url) return null;
     try {
@@ -47,7 +63,7 @@ export async function fetchWikipediaDistribution(lang, title) {
     const url = `https://${lang}.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exsectionformat=wiki&titles=${encodedTitle}&format=json&origin=*&redirects=1`;
 
     try {
-        const response = await fetch(url);
+        const response = await fetchWithTimeout(url);
         if (!response.ok) return '';
         const data = await response.json();
         const pages = data?.query?.pages;
@@ -65,7 +81,7 @@ export async function fetchWikipediaSummary(lang, title) {
     const url = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodedTitle}`;
 
     try {
-        const response = await fetch(url, { headers: { Accept: 'application/json' } });
+        const response = await fetchWithTimeout(url, { headers: { Accept: 'application/json' } });
         if (!response.ok) return null;
         const data = await response.json();
         if (data.type === 'standard' && data.extract) {

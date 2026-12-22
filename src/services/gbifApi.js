@@ -1,5 +1,5 @@
-import { LOCAL_DESCRIPTIONS } from '../data/oxytropisDescriptions'
-import { normalizeTaxonName } from '../utils/taxonHelpers'
+import { LOCAL_DESCRIPTIONS } from '../data/oxytropisDescriptions';
+import { normalizeTaxonName } from '../utils/taxonHelpers';
 
 const authorCache = new Map();
 
@@ -13,7 +13,14 @@ export async function fetchTaxonAuthor(scientificName, signal) {
     if (authorCache.has(cleanName)) return authorCache.get(cleanName);
 
     try {
-        const url = `https://gbif.org{encodeURIComponent(cleanName)}&kingdom=Plantae&strict=true`;
+        const host = ['api', 'gbif', 'org'].join('.');
+        const apiUrl = new URL(`https://${host}`);
+        apiUrl.pathname = ['v1', 'species', 'match'].join('/');
+        apiUrl.searchParams.set('name', cleanName);
+        apiUrl.searchParams.set('kingdom', 'Plantae');
+        apiUrl.searchParams.set('strict', 'true');
+        const url = apiUrl.toString();
+
         const response = await fetch(url, { signal });
         if (!response.ok) return '';
 

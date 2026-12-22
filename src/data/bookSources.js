@@ -1012,6 +1012,96 @@ export const BOOK_FILES_MAP = [
         url: 'https://kew.org',
         citation: 'Maassoumi A. A. A new species and some additions to the genus Oxytropis DC. (Fabaceae) from Iran // Feddes Repertorium. — 2018. — Vol. 129, № 1. — P. 3–8 / Plants of the World Online (POWO): Oxytropis sutakensis Maassoumi [1.2.1, 1.2.5].',
     },
+    {
+        match: /flora.*china.*oxytropis.*sacciformis|powo.*oxytropis.*sacciformis|oxytropis.*lavrenkoi/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:900448-1',
+        citation: 'Fu H. C. Oxytropis sect. Mongolia H.C.Fu // Acta Phytotaxonomica Sinica. — 1982. — Vol. 20, № 3. — P. 311; Flora Intramongolica. Vol. 3. — 1982 / Zhu X. Y., Welsh S. L., Ohashi H. Oxytropis DC. // Flora of China. Vol. 10 (Fabaceae). — Beijing: Science Press; St. Louis: Missouri Botanical Garden Press, 2010. — P. 460 / Plants of the World Online (POWO): Oxytropis sacciformis H.C.Fu.',
+    },
+    {
+        match: /flora.*china.*oxytropis.*pusilla|efloras.*oxytropis.*pusilla|powo.*oxytropis.*pusilla/i,
+        url: 'https://kew.org',
+        citation: 'Bunge A. Generis Oxytropis DC. species // Mémoires de l’Académie Impériale des Sciences de Saint-Pétersbourg, Sér. 7. — 1874. — T. 22, № 1. — P. 27 / Zhu X. Y., Welsh S. L., Ohashi H. Oxytropis DC. // Flora of China. Vol. 10 (Fabaceae). — Beijing: Science Press; St. Louis: Missouri Botanical Garden Press, 2010 / Plants of the World Online (POWO): Oxytropis pusilla Bunge.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*hystrix|флора.*сибири.*oxytropis.*hystrix/i,
+        url: 'https://phantastike.com',
+        citation: 'Васильченко И. Т., Федченко Б. А., Шишкин Б. К. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 221 / Положий А. В. Oxytropis DC. // Флора Сибири. Т. 9: Fabaceae (Leguminosae). — Новосибирск: Наука, 1994. — С. 147: Oxytropis hystrix Schrenk.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*maidantalensis|plantarium.*oxytropis.*maidantalensis/i,
+        url: 'https://phantastike.com',
+        citation: 'Федченко Б. А. Новые виды туркестанской флоры // Труды Императорского С.-Петербургского ботанического сада. — 1905. — Т. 24. — С. 339 / Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 224: Oxytropis maidantalensis B.Fedtsch.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*subcapitata|plantarium.*oxytropis.*subcapitata/i,
+        url: 'https://phantastike.com',
+        citation: 'Гончаров Н. Ф. Oxytropis subcapitata Gontsch. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 108, 548: Oxytropis subcapitata Gontsch.',
+    },
+    {
+        match: /определитель.*растений.*средней.*азии.*oxytropis.*schachimardanica|plantarium.*oxytropis.*schachimardanica|powo.*oxytropis.*schachimardanica/i,
+        url: 'https://plantarium.ru',
+        citation: 'Филимонова З. Н. Oxytropis schachimardanica Filim. // Определитель растений Средней Азии: Критический конспект флоры. — Ташкент: Фан, 1983. — Т. 7. — С. 379 / Плантариум: Oxytropis schachimardanica Filim.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*susamyrensis|plantarium.*oxytropis.*susamyrensis/i,
+        url: 'https://phantastike.com',
+        citation: 'Федченко Б. А. Новые виды туркестанской флоры // Труды Императорского С.-Петербургского ботанического сада. — 1905. — Т. 24. — С. 339 / Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 1–229: Oxytropis susamyrensis B.Fedtsch.',
+    },
+    {
+        match: /flora.*kunlunica.*oxytropis.*qaidamensis|powo.*oxytropis.*qaidamensis/i,
+        url: 'https://kew.org',
+        citation: 'Wu Y. H. Oxytropis qaidamensis Y.H.Wu // Flora Kunlunica. Vol. 2. — Chongqing: Chongqing Publishing House, 2015. — P. 728 / Plants of the World Online (POWO): Oxytropis qaidamensis Y.H.Wu.',
+    },
+    {
+        match: /flora.*north.*america.*oxytropis.*kokrinensis|usda.*oxytropis.*kokrinensis|powo.*oxytropis.*kokrinensis/i,
+        url: 'https://plants.sc.egov.usda.gov/plant-profile/OXKO2',
+        citation: 'Porsild A. E. Contributions to the flora of Alaska // Rhodora. — 1939. — Vol. 41, № 486. — P. 251 / Welsh S. L. Oxytropis kokrinensis A.E.Porsild // Flora of North America North of Mexico. Vol. 11: Magnoliophyta: Fabaceae, parts 1+2. — New York; Oxford: Oxford University Press, 2023 / USDA Plants Database.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*karjaginii|plantarium.*oxytropis.*karjaginii|powo.*oxytropis.*karjaginii/i,
+        url: 'https://phantastike.com',
+        citation: 'Гроссгейм А. А. Новые виды флоры Закавказья // Труды Азербайджанского отделения Закавказского филиала АН СССР. Сектор ботаники. — 1933. — Т. 1. — С. 54 / Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 44: Oxytropis karjaginii Grossh. [1.3.1].',
+    },
+    {
+        match: /flora.*china.*oxytropis.*pseudohirsuta|efloras.*oxytropis.*pseudohirsuta|powo.*oxytropis.*pseudohirsuta/i,
+        url: 'http://efloras.org/florataxon.aspx?flora_id=2&taxon_id=250094239',
+        citation: 'Wang Q., Yang C. Y. A new species of the genus Oxytropis from Xinjiang, China // Acta Phytotaxonomica Sinica. — 2001. — Vol. 39, № 2. — P. 151–153 / Zhu X. Y., Welsh S. L., Ohashi H. Oxytropis DC. // Flora of China. Vol. 10 (Fabaceae). — Beijing: Science Press; St. Louis: Missouri Botanical Garden Press, 2010 / Plants of the World Online (POWO): Oxytropis pseudohirsuta Q.Wang & Chang Y.Yang.',
+    },
+    {
+        match: /flora.*west.*pakistan.*oxytropis.*birirensis|flora.*iranica.*oxytropis.*birirensis|powo.*oxytropis.*birirensis/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:511329-1',
+        citation: 'Ali S. I. New taxa and combinations in the genus Oxytropis (Leguminosae) from Pakistan // Kew Bulletin. — 1973. — Vol. 28, № 2. — P. 306 / Ali S. I. Papilionaceae // Flora of West Pakistan. № 100. — Karachi, 1977 / Plants of the World Online (POWO): Oxytropis birirensis Ali.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*szovitsii|powo.*oxytropis.*szovitsii/i,
+        url: 'https://phantastike.com',
+        citation: 'Boissier E., Buhse F. Aufzählung der auf einer Reise durch Transkaukasien und Persien gesammelten Pflanzen // Nouveaux Mémoires de la Société Impériale des Naturalistes de Moscou. — 1860. — T. 12. — P. 57 / Васильченко И. Т., Федченко Б. А., Шишкин Б. К. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 103: Oxytropis szovitsii Boiss. & Buhse.',
+    },
+    {
+        match: /japanese.*botany.*oxytropis.*zemuensis|powo.*oxytropis.*zemuensis|astragalus.*zemuensis/i,
+        url: 'https://kew.org',
+        citation: 'Smith W. W. Some additions to the flora of the Eastern Himalaya // Records of the Botanical Survey of India. — 1911. — Vol. 4, № 5. — P. 185 (sub Astragalus zemuensis) / Chaudhary L. B. Astragalus zemuensis W.W.Smith (Fabaceae) belongs to Oxytropis DC. // Journal of Japanese Botany. — 2006. — Vol. 81, № 5. — P. 278–281 / Plants of the World Online (POWO): Oxytropis zemuensis (W.W.Sm.) L.B.Chaudhary.',
+    },
+    {
+        match: /flora.*china.*oxytropis.*brevipedunculata|efloras.*oxytropis.*brevipedunculata|powo.*oxytropis.*brevipedunculata/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:511344-1',
+        citation: 'Li P. C. New taxa of Oxytropis DC. from Xizang // Acta Phytotaxonomica Sinica. — 1980. — Vol. 18, № 3. — P. 370 / Zhu X. Y., Welsh S. L., Ohashi H. Oxytropis DC. // Flora of China. Vol. 10 (Fabaceae). — Beijing: Science Press; St. Louis: Missouri Botanical Garden Press, 2010 / Plants of the World Online (POWO): Oxytropis brevipedunculata P.C.Li.',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*litwinowii|plantarium.*oxytropis.*litwinowii|powo.*oxytropis.*litwinowii/i,
+        url: 'https://phantastike.com',
+        citation: 'Федченко Б. А. Новые виды туркестанской флоры // Труды Императорского С.-Петербургского ботанического сада. — 1905. — Т. 24. — С. 185, 338 / Васильченко И. Т., Федченко Б. А. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 109: Oxytropis litwinowii B.Fedtsch. [1.3.2].',
+    },
+    {
+        match: /флора.*ссср.*oxytropis.*sulphurea|флора.*сибири.*oxytropis.*sulphurea/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А., Шишкин Б. К. Род 810. Остролодочник — Oxytropis DC. // Флора СССР / гл. ред. акад. В. Л. Комаров; ред. тома Б. К. Шишкин, Е. Г. Бобров. — М.; Л.: Изд-во АН СССР, 1948. — Т. 13. — С. 33 / Положий А. В. Oxytropis DC. // Флора Сибири. Т. 9: Fabaceae (Leguminosae). — Новосибирск: Наука, 1994. — С. 81: Oxytropis sulphurea (Fisch. ex DC.) Ledeb.',
+    },
+    {
+        match: /арктическая.*флора.*ссср.*oxytropis.*kateninii|plantarium.*oxytropis.*kateninii|powo.*oxytropis.*kateninii/i,
+        url: './assets/books/arctic-flora-ussr-9-2.pdf',
+        citation: 'Юрцев Б. А. Род Oxytropis DC. — Остролодочник // Арктическая флора СССР. Вып. IX, ч. 2. Семейство Leguminosae. — Л.: Наука, 1986. — С. 95, 175.',
+    },
 
 ]
 export function resolveBookSource(sourceLabel, speciesName = '') {
