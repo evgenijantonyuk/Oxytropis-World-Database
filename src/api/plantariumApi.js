@@ -1,8 +1,9 @@
 const PLANTARIUM_BASE = 'https://www.plantarium.ru';
-const CACHE_PREFIX = 'plantarium_taxon_v4_';
+const CLOUDFLARE_WORKER_PROXY = 'https://plantarium-proxy.evgenijantonyuk.workers.dev/?url=';
+const CACHE_PREFIX = 'plantarium_taxon_v5_';
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const NEGATIVE_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 часа для неудачных попыток
-const PROXY_TIMEOUT_MS = 5000;
+const PROXY_TIMEOUT_MS = 7000;
 const MAX_CONCURRENT_REQUESTS = 2;
 
 // Очередь запросов, чтобы при загрузке списка из 30+ карточек прокси не блокировал запросы
@@ -72,10 +73,19 @@ async function fetchWithTimeout(url, signal, timeoutMs = PROXY_TIMEOUT_MS) {
 }
 
 /**
- * Загружает HTML страницы таксона через актуальные CORS-прокси.
+ * Загружает HTML страницы таксона через собственный Cloudflare Worker
+ * с резервным переключением на публичные CORS-прокси.
  */
 async function fetchHtmlViaProxies(targetUrl, signal) {
     const proxies = [
+        async () => {
+            const res = await fetchWithTimeout(
+                `${CLOUDFLARE_WORKER_PROXY}${encodeURIComponent(targetUrl)}`,
+                signal
+            );
+            if (!res.ok) return null;
+            return await res.text();
+        },
         async () => {
             const res = await fetchWithTimeout(
                 `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`,
@@ -86,11 +96,8 @@ async function fetchHtmlViaProxies(targetUrl, signal) {
             return typeof data?.contents === 'string' ? data.contents : null;
         },
         async () => {
-            if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
-                return null;
-            }
             const res = await fetchWithTimeout(
-                `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+                `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`,
                 signal
             );
             if (!res.ok) return null;
