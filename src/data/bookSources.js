@@ -1102,6 +1102,21 @@ export const BOOK_FILES_MAP = [
         url: './assets/books/arctic-flora-ussr-9-2.pdf',
         citation: 'Юрцев Б. А. Род Oxytropis DC. — Остролодочник // Арктическая флора СССР. Вып. IX, ч. 2. Семейство Leguminosae. — Л.: Наука, 1986. — С. 95, 175.',
     },
+    {
+        match: /новости.*систематики.*oxytropis.*kukkonenii|flora.*iranica.*oxytropis.*kukkonenii|powo.*oxytropis.*kukkonenii/i,
+        url: 'https://kew.org',
+        citation: 'Васильченко И. Т. Новые виды рода Oxytropis DC. из Афганистана // Новости систематики высших растений. — 1980. — Т. 17. — С. 191 / Rechinger K. H. (ed.). Flora Iranica. № 157: Papilionaceae II. — Graz: Akademische Druck- u. Verlagsanstalt, 1984 / Plants of the World Online (POWO): Oxytropis kukkonenii Vassilcz.',
+    },
+    {
+        match: /flora.*kunlunica.*oxytropis.*zadoiensis|powo.*oxytropis.*zadoiensis|77157979-1/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77157979-1',
+        citation: 'Wu Y. H. Oxytropis zadoiensis Y.H.Wu // Flora Kunlunica. Vol. 2. — Chongqing: Chongqing Press, 2015. — P. 732.',
+    },
+    {
+        match: /flora.*kunlunica.*oxytropis.*zaquensis|powo.*oxytropis.*zaquensis|77157980-1/i,
+        url: 'https://kew.org',
+        citation: 'Wu Y. H. Oxytropis zaquensis Y.H.Wu // Flora Kunlunica. Vol. 2. — Chongqing: Chongqing Press, 2015. — P. 734.',
+    },
 
 ]
 export function resolveBookSource(sourceLabel, speciesName = '') {
