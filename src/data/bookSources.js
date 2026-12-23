@@ -1117,6 +1117,16 @@ export const BOOK_FILES_MAP = [
         url: 'https://kew.org',
         citation: 'Wu Y. H. Oxytropis zaquensis Y.H.Wu // Flora Kunlunica. Vol. 2. — Chongqing: Chongqing Press, 2015. — P. 734.',
     },
+    {
+        match: /flora.*kunlunica.*oxytropis.*xidatanensis|powo.*oxytropis.*xidatanensis|77157977-1/i,
+        url: 'https://kew.org',
+        citation: 'Wu Y. H. Oxytropis xidatanensis Y.H.Wu // Flora Kunlunica. Vol. 2. — Chongqing: Chongqing Press, 2015. — P. 730.',
+    },
+    {
+        match: /flora.*kunlunica.*oxytropis.*huashixiaensis|powo.*oxytropis.*huashixiaensis|77157978-1/i,
+        url: 'https://kew.org',
+        citation: 'Wu Y. H. Oxytropis huashixiaensis Y.H.Wu // Flora Kunlunica. Vol. 2. — Chongqing: Chongqing Press, 2015. — P. 731.',
+    },
 
 ]
 export function resolveBookSource(sourceLabel, speciesName = '') {
