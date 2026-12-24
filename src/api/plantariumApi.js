@@ -1,6 +1,6 @@
 const PLANTARIUM_BASE = 'https://www.plantarium.ru';
 const CLOUDFLARE_WORKER_PROXY = 'https://plantarium-proxy.evgenijantonyuk.workers.dev/?url=';
-const CACHE_PREFIX = 'plantarium_taxon_v5_';
+const CACHE_PREFIX = 'plantarium_taxon_v6_';
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const NEGATIVE_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 часа для неудачных попыток
 const PROXY_TIMEOUT_MS = 7000;
@@ -170,6 +170,28 @@ export async function fetchPlantariumTaxonData(latinName, signal) {
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
 
+        // Проверка: если вида нет на Плантариуме (страница 404, заглушка или отсутствие заголовка таксона)
+        const bodyText = doc.body?.textContent || '';
+        const h1Text = (doc.querySelector('h1')?.textContent || '').trim();
+        const isMissingTaxon =
+            /не найден|ничего не найдено|ошибка 404|нет такого таксона/i.test(bodyText) ||
+            !h1Text ||
+            !h1Text.toLowerCase().includes(normalizedKey.split(' ')[0]);
+
+        if (isMissingTaxon) {
+            if (!signal?.aborted) {
+                try {
+                    localStorage.setItem(
+                        cacheKey,
+                        JSON.stringify({ timestamp: Date.now(), data: null })
+                    );
+                } catch {
+                    // Игнорируем переполнение localStorage
+                }
+            }
+            return null;
+        }
+
         const canonicalHref = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
         const taxonUrl = canonicalHref
             ? new URL(canonicalHref, PLANTARIUM_BASE).href
@@ -242,12 +264,21 @@ export async function fetchPlantariumTaxonData(latinName, signal) {
         });
 
         const traits = [];
+        const footerNoiseRe = /(обратная связь|наверх|войти|регистрация|поиск|помощь|о проекте|правила|статистика)/i;
+
         doc.querySelectorAll('table tr').forEach((tr) => {
             const cells = tr.querySelectorAll('td, th');
             if (cells.length >= 2) {
                 const key = (cells[0].textContent || '').replace(/\s+/g, ' ').trim();
                 const val = (cells[1].textContent || '').replace(/\s+/g, ' ').trim();
-                if (key && val && key.length < 45 && val.length < 140) {
+                if (
+                    key &&
+                    val &&
+                    key.length < 45 &&
+                    val.length < 140 &&
+                    !footerNoiseRe.test(key) &&
+                    !footerNoiseRe.test(val)
+                ) {
                     traits.push(`${key}: ${val}`);
                 }
             }
@@ -265,13 +296,37 @@ export async function fetchPlantariumTaxonData(latinName, signal) {
                 ? `По данным фотонаблюдений на Плантариуме: ${uniqueLocations.join('; ')}.`
                 : '';
 
+        const uniqueRussianNames = [...new Set(russianNames)].slice(0, 4);
+        const uniqueRedBooks = [...new Set(redBooks)];
+
+        // Если ни фотографий, ни признаков, ни русских названий не найдено — считаем, что вида нет в базе
+        const hasUsefulData =
+            filteredPhotos.length > 0 ||
+            traits.length > 0 ||
+            uniqueRussianNames.length > 0 ||
+            uniqueRedBooks.length > 0;
+
+        if (!hasUsefulData) {
+            if (!signal?.aborted) {
+                try {
+                    localStorage.setItem(
+                        cacheKey,
+                        JSON.stringify({ timestamp: Date.now(), data: null })
+                    );
+                } catch {
+                    // Игнорируем переполнение localStorage
+                }
+            }
+            return null;
+        }
+
         const result = {
             taxonUrl,
             photos: filteredPhotos,
-            russianNames: [...new Set(russianNames)].slice(0, 4),
+            russianNames: uniqueRussianNames,
             traitsSummary: traits.length > 0 ? `Ключевые признаки (Плантариум): ${traits.join('; ')}.` : '',
             spreadFromLocations,
-            redBooks: [...new Set(redBooks)],
+            redBooks: uniqueRedBooks,
         };
 
         try {

@@ -61,7 +61,12 @@ export default function PlantModal({ plant, onClose }) {
     const [resolvedBookUrl, setResolvedBookUrl] = useState('');
 
     const localEntry = plant ? getLocalDescription(plant.name) : null;
-    const hidePlantarium = Boolean(localEntry?.hidePlantarium);
+    const hasExternalNonPlantariumSource = Boolean(
+        localEntry?.sourceUrl && !localEntry.sourceUrl.includes('plantarium.ru')
+    );
+    const hidePlantarium = Boolean(
+        localEntry?.hidePlantarium || hasExternalNonPlantariumSource
+    );
 
     const resetZoomState = () => {
         setZoomScale(1);

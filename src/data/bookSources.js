@@ -1127,6 +1127,21 @@ export const BOOK_FILES_MAP = [
         url: 'https://kew.org',
         citation: 'Wu Y. H. Oxytropis huashixiaensis Y.H.Wu // Flora Kunlunica. Vol. 2. — Chongqing: Chongqing Press, 2015. — P. 731.',
     },
+    {
+        match: /flora.*kunlunica.*oxytropis.*(huashixiaensis|maduoensis)|powo.*oxytropis.*(huashixiaensis|maduoensis)|77157978-1/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77157978-1/general-information',
+        citation: 'Wu Y. H. Oxytropis huashixiaensis Y.H.Wu // Flora Kunlunica. Vol. 2. — Chongqing: Chongqing Press, 2015. — P. 731.',
+    },
+    {
+        match: /flora.*kunlunica.*oxytropis.*(huashixiaensis|maduoensis)|powo.*oxytropis.*(huashixiaensis|maduoensis)|77157978-1/i,
+        url: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77157978-1/general-information',
+        citation: 'Wu Y. H. Oxytropis huashixiaensis Y.H.Wu // Flora Kunlunica. Vol. 2. — Chongqing: Chongqing Press, 2015. — P. 731.',
+    },
+    {
+        match: /j.*jap.*bot.*oxytropis.*wutaiensis|powo.*oxytropis.*wutaiensis|511995-1/i,
+        url: 'https://kew.org',
+        citation: 'Tatewaki M., Hurusawa I. Oxytropis wutaiensis Tatew. & Hurus. // Journal of Japanese Botany. Vol. 26, No. 3. — Tokyo, 1951. — P. 81.',
+    },
 
 ]
 export function resolveBookSource(sourceLabel, speciesName = '') {
