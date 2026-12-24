@@ -12,12 +12,6 @@ import {
     buildPlantariumRefUrl,
 } from '../../api/plantariumApi.js';
 
-function getFallbackLocalUrl(name) {
-    if (!name) return null;
-    const cleanName = name.trim().split(/\s+/).slice(0, 2).join('_');
-    return `${import.meta.env.BASE_URL}images/${cleanName}.webp`;
-}
-
 function stripHtml(html) {
     if (!html) return '';
     return html.replace(/<[^>]*>?/gm, '');
@@ -117,9 +111,17 @@ export default function PlantModal({ plant, onClose }) {
             ]
             : [];
 
-        const localUrl = localEntry?.image || getFallbackLocalUrl(plant.name);
+        const localUrl = localEntry?.image?.trim() || null;
         const initialLocalPhoto = localUrl
-            ? [{ id: 'local-photo', large: localUrl, thumb: localUrl }]
+            ? [
+                {
+                    id: 'local-photo',
+                    large: localUrl,
+                    thumb: localUrl,
+                    caption: localEntry?.imageCaption || '',
+                    source: 'Локальный архив',
+                },
+            ]
             : [];
 
         setGalleryPhotos([...initialLocalPhoto, ...initialApiPhoto]);
@@ -156,7 +158,9 @@ export default function PlantModal({ plant, onClose }) {
                 setGalleryPhotos(uniqueGallery);
 
                 let currentDesc = localEntry?.text || initialRuSummary || '';
-                let currentSource = localEntry?.source || (initialRuSummary ? 'Википедия (на русском языке)' : '');
+                let currentSource =
+                    localEntry?.source ||
+                    (initialRuSummary ? 'Википедия (на русском языке)' : '');
                 let currentSpread = localEntry?.spreadGeneral || '';
 
                 if (descData) {
@@ -252,7 +256,6 @@ export default function PlantModal({ plant, onClose }) {
         };
     }, [localEntry?.sourceUrl, bookSource?.url]);
 
-
     useEffect(() => {
         if (!plant) return;
         const handleKeyDown = (e) => {
@@ -330,10 +333,9 @@ export default function PlantModal({ plant, onClose }) {
 
     const handleLocalPhotoError = (e) => {
         if (currentPhoto?.id === 'local-photo') {
-            setGalleryPhotos((prev) => {
-                const filtered = prev.filter((p) => p.id !== 'local-photo');
-                return filtered;
-            });
+            setGalleryPhotos((prev) =>
+                prev.filter((p) => p.id !== 'local-photo')
+            );
             setActivePhotoIndex(0);
             closeLightbox();
             return;
@@ -460,7 +462,9 @@ export default function PlantModal({ plant, onClose }) {
 
                         {currentPhoto?.caption && (
                             <div className="modal-section">
-                                <h4 className="modal-section-title">📷 Сведения о снимке ({currentPhoto.source || 'Плантариум'})</h4>
+                                <h4 className="modal-section-title">
+                                    📷 Сведения о снимке ({currentPhoto.source || 'Плантариум'})
+                                </h4>
                                 <p>{currentPhoto.caption}</p>
                             </div>
                         )}
@@ -481,7 +485,9 @@ export default function PlantModal({ plant, onClose }) {
 
                         {redBooks.length > 0 && (
                             <div className="modal-section">
-                                <h4 className="modal-section-title">📕 Охранный статус (Красные книги)</h4>
+                                <h4 className="modal-section-title">
+                                    📕 Охранный статус (Красные книги)
+                                </h4>
                                 <p>{redBooks.join(', ')}</p>
                             </div>
                         )}
