@@ -6,23 +6,10 @@ import {
     fetchTaxonAuthor,
 } from '../../data/oxytropisDescriptions.js';
 
-const imageModules = import.meta.glob('/public/images/*.{webp,jpg,jpeg,png}', {
-    eager: true,
-    query: '?url',
-    import: 'default',
-});
-
-const localImagesMap = {};
-for (const [path, url] of Object.entries(imageModules)) {
-    const fileName = path.split('/').pop();
-    const baseName = fileName.replace(/\.[^.]+$/, '');
-    localImagesMap[baseName] = url;
-}
-
-function getLocalImageUrl(name) {
+function getFallbackLocalUrl(name) {
     if (!name) return null;
     const cleanName = name.trim().split(/\s+/).slice(0, 2).join('_');
-    return localImagesMap[cleanName] || null;
+    return `${import.meta.env.BASE_URL}images/${cleanName}.webp`;
 }
 
 function stripHtml(html) {
@@ -32,9 +19,7 @@ function stripHtml(html) {
 
 export default function PlantCard({ plant, onSelect }) {
     const localEntry = getLocalDescription(plant.name);
-    const localImageUrl =
-        getLocalImageUrl(plant.name) ||
-        (localEntry?.image?.startsWith('http') ? localEntry.image : null);
+    const localImageUrl = localEntry?.image || getFallbackLocalUrl(plant.name);
 
     const apiPhotoUrl = plant.default_photo?.medium_url;
 

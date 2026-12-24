@@ -12,23 +12,10 @@ import {
     buildPlantariumRefUrl,
 } from '../../api/plantariumApi.js';
 
-const imageModules = import.meta.glob('/public/images/*.{webp,jpg,jpeg,png}', {
-    eager: true,
-    query: '?url',
-    import: 'default',
-});
-
-const localImagesMap = {};
-for (const [path, url] of Object.entries(imageModules)) {
-    const fileName = path.split('/').pop();
-    const baseName = fileName.replace(/\.[^.]+$/, '');
-    localImagesMap[baseName] = url;
-}
-
-function getLocalImageUrl(name) {
+function getFallbackLocalUrl(name) {
     if (!name) return null;
     const cleanName = name.trim().split(/\s+/).slice(0, 2).join('_');
-    return localImagesMap[cleanName] || null;
+    return `${import.meta.env.BASE_URL}images/${cleanName}.webp`;
 }
 
 function stripHtml(html) {
@@ -130,7 +117,7 @@ export default function PlantModal({ plant, onClose }) {
             ]
             : [];
 
-        const localUrl = localEntry?.image || getLocalImageUrl(plant.name);
+        const localUrl = localEntry?.image || getFallbackLocalUrl(plant.name);
         const initialLocalPhoto = localUrl
             ? [{ id: 'local-photo', large: localUrl, thumb: localUrl }]
             : [];
@@ -208,7 +195,6 @@ export default function PlantModal({ plant, onClose }) {
                     }
                 }
             } catch {
-                // При отмене или сетевой ошибке оставляем базовые данные
             } finally {
                 if (!ignore) setLoadingDetails(false);
             }
@@ -342,6 +328,21 @@ export default function PlantModal({ plant, onClose }) {
 
     const currentPhoto = galleryPhotos[activePhotoIndex];
 
+    const handleLocalPhotoError = (e) => {
+        if (currentPhoto?.id === 'local-photo') {
+            setGalleryPhotos((prev) => {
+                const filtered = prev.filter((p) => p.id !== 'local-photo');
+                return filtered;
+            });
+            setActivePhotoIndex(0);
+            closeLightbox();
+            return;
+        }
+        if (currentPhoto?.thumb && e.currentTarget.src !== currentPhoto.thumb) {
+            e.currentTarget.src = currentPhoto.thumb;
+        }
+    };
+
     return (
         <>
             <div className="modal-overlay" onClick={onClose}>
@@ -368,11 +369,7 @@ export default function PlantModal({ plant, onClose }) {
                                     className="modal-image"
                                     src={currentPhoto.large}
                                     alt={plant.name}
-                                    onError={(e) => {
-                                        if (currentPhoto.thumb && e.currentTarget.src !== currentPhoto.thumb) {
-                                            e.currentTarget.src = currentPhoto.thumb;
-                                        }
-                                    }}
+                                    onError={handleLocalPhotoError}
                                 />
                                 <span className="zoom-hint">🔍 Увеличить</span>
                             </div>
@@ -392,7 +389,17 @@ export default function PlantModal({ plant, onClose }) {
                                                 closeLightbox();
                                             }}
                                         >
-                                            <img src={photo.thumb} alt={photo.caption || `Фото ${index + 1}`} />
+                                            <img
+                                                src={photo.thumb}
+                                                alt={photo.caption || `Фото ${index + 1}`}
+                                                onError={() => {
+                                                    if (photo.id === 'local-photo') {
+                                                        setGalleryPhotos((prev) =>
+                                                            prev.filter((p) => p.id !== 'local-photo')
+                                                        );
+                                                    }
+                                                }}
+                                            />
                                         </button>
                                     ))}
                                 </div>
@@ -583,11 +590,7 @@ export default function PlantModal({ plant, onClose }) {
                         }}
                         onMouseDown={handleMouseDown}
                         onClick={handleLightboxImageClick}
-                        onError={(e) => {
-                            if (currentPhoto.thumb && e.currentTarget.src !== currentPhoto.thumb) {
-                                e.currentTarget.src = currentPhoto.thumb;
-                            }
-                        }}
+                        onError={handleLocalPhotoError}
                     />
 
                     <span className="lightbox-caption">
