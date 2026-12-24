@@ -6,12 +6,6 @@ import {
     fetchTaxonAuthor,
 } from '../../data/oxytropisDescriptions.js';
 
-function getFallbackLocalUrl(name) {
-    if (!name) return null;
-    const cleanName = name.trim().split(/\s+/).slice(0, 2).join('_');
-    return `${import.meta.env.BASE_URL}images/${cleanName}.webp`;
-}
-
 function stripHtml(html) {
     if (!html) return '';
     return html.replace(/<[^>]*>?/gm, '');
@@ -19,7 +13,7 @@ function stripHtml(html) {
 
 export default function PlantCard({ plant, onSelect }) {
     const localEntry = getLocalDescription(plant.name);
-    const localImageUrl = localEntry?.image || getFallbackLocalUrl(plant.name);
+    const localImageUrl = localEntry?.image?.trim() || null;
 
     const apiPhotoUrl = plant.default_photo?.medium_url;
 
