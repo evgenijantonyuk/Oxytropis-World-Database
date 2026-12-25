@@ -1142,6 +1142,52 @@ export const BOOK_FILES_MAP = [
         url: 'https://kew.org',
         citation: 'Tatewaki M., Hurusawa I. Oxytropis wutaiensis Tatew. & Hurus. // Journal of Japanese Botany. Vol. 26, No. 3. — Tokyo, 1951. — P. 81.',
     },
+    {
+        match: /floranorthamerica\.org.*oxytropis.*(borealis|viscida)|powo.*oxytropis.*(viscida|borealis.*viscida)|179706-2/i,
+        url: 'https://floranorthamerica.org/Oxytropis_borealis_var._viscida',
+        citation: 'Welsh S. L. Oxytropis borealis var. viscida (Nutt.) S.L.Welsh // Flora of North America North of Mexico. Vol. 11. — New York: Oxford University Press, 2023.',
+    },
+    {
+        match: /арктическая флора ссср|powo.*oxytropis.*schmorgunoviae|herbarium\.ibpn\.ru.*26705|313777-2/i,
+        url: `${import.meta.env.BASE_URL}assets/books/arkt_flora_sssr1986_vol_9.pdf`,
+        citation: 'Юрцев Б. А. Oxytropis schmorgunoviae Jurtzev // Арктическая флора СССР. Вып. 9, ч. 2. Семейство Leguminosae / под ред. Б. А. Юрцева. — Л.: Наука, 1986. — С. 178.',
+    },
+    {
+        match: /karaman.*ayta[cç].*2013|turkish journal of botany.*1699|powo.*oxytropis.*kotschyana|511595-1/i,
+        url: 'https://journals.tubitak.gov.tr/cgi/viewcontent.cgi?article=1699&context=botany',
+        citation: 'Karaman Erkul S., Aytaç Z. The revision of the genus Oxytropis (Leguminosae) in Turkey // Turkish Journal of Botany. — 2013. — Vol. 37, № 1. — P. 24–38.',
+    },
+    {
+        match: /flora of china.*oxytropis.*moellendorffii|efloras\.org.*200012258|powo.*oxytropis.*moellendorffii|511711-1/i,
+        url: 'https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200012258',
+        citation: 'Zhu X. Y., Welsh S. L., Ohashi H. Oxytropis moellendorffii Bunge ex Maxim. // Flora of China. Vol. 10 (Fabaceae) / ed. by Z. Y. Wu, P. H. Raven, D. Y. Hong. — Beijing: Science Press; St. Louis: Missouri Botanical Garden Press, 2010. — P. 488.',
+    },
+    {
+        match: /флора сибири.*oxytropis.*heterotricha|plantarium.*oxytropis\+heterotricha|powo.*oxytropis.*heterotricha|511535-1/i,
+        url: 'https://www.plantarium.ru/ref/Oxytropis+heterotricha',
+        citation: 'Положий А. В. Oxytropis heterotricha Turcz. // Флора Сибири. Т. 9: Fabaceae (Leguminosae) / под ред. А. В. Положий, Л. И. Малышева. — Новосибирск: Наука, 1994. — С. 119.',
+    },
+    {
+        match: /флора ссср.*oxytropis.*echidna|powo.*oxytropis.*echidna|511442-1/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Гончаров Н. Ф., Васильченко И. Т. Oxytropis echidna Vved. // Флора СССР. Т. 13 / под ред. Б. К. Шишкина, Е. Г. Боброва. — М.; Л.: Изд-во АН СССР, 1948. — С. 221.',
+    },
+    {
+        match: /флора ссср.*oxytropis.*talassica|plantarium.*oxytropis\+talassica|powo.*oxytropis.*talassica|986908-1/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Гончаров Н. Ф. Oxytropis talassica Gontsch. // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948. — С. 221.',
+    },
+    {
+        match: /флора ссср.*oxytropis.*niedzweckiana|plantarium.*(26438|oxytropis\+niedzweckiana)|powo.*oxytropis.*niedzweckiana|511735-1/i,
+        url: 'https://www.phantastike.com/biology/flora_ussr_volume_13/djvu/view/',
+        citation: 'Васильченко И. Т., Федченко Б. А., Шишкин Б. К. Oxytropis niedzweckiana Popov // Флора СССР. Т. 13. — М.; Л.: Изд-во АН СССР, 1948. — С. 548.',
+    },
+    {
+        match: /сосудистые растения советского дальнего востока.*oxytropis.*kunashiriensis|cyberleninka.*raznoobrazie-roda-ostrolodka|powo.*oxytropis.*kunashiriensis|511603-1/i,
+        url: `${import.meta.env.BASE_URL}assets/books/Sovet-far-east-1989.pdf`,
+        citation: 'Павлова Н. С. Oxytropis kunashiriensis Kitam. // Сосудистые растения советского Дальнего Востока. Т. 4 / отв. ред. С. С. Харкевич. — Л.: Наука, 1989. — С. 238.',
+    },
+
 
 ]
 export function resolveBookSource(sourceLabel, speciesName = '') {
